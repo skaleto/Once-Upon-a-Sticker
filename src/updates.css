@@ -3,9 +3,10 @@
 #stage .prefs .howto .smalllink:hover,#stage .edition-settings button:hover{color:#8b562d}
 .prefs .howto .ico{width:28px;height:28px}
 .prefs .howto span{border-left:1px solid #48526944;padding-left:25px}
-#stage #library .updates-entry{position:absolute;top:39px;left:32px;height:60px;min-width:210px;padding:0 36px;gap:8px;font:25px var(--brush)}
-#stage #library .updates-entry .ico{width:34px;height:34px;transform:rotate(-10deg)}
+#stage #library .updates-entry{position:absolute;top:39px;left:32px;height:60px;width:max-content;min-width:278px;padding:0 36px;gap:8px;font:25px var(--brush);white-space:nowrap;letter-spacing:1px}
+#stage #library .updates-entry .ico{flex:none;width:34px;height:34px;transform:rotate(-10deg)}
 #stage .sheet.updates{width:788px;padding:44px 72px 39px}
+#stage .sheet.updates:before{background-color:#e8ddc9}
 .edition-line{display:flex;align-items:center;justify-content:center;gap:20px;text-align:left;margin:25px 0 20px}
 .edition-line img{width:93px;height:93px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(2px 3px 1px #36384736)}
 .edition-line small{font:21px var(--song);color:var(--pencil)}

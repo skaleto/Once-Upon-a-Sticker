@@ -6,11 +6,14 @@ const {inspect,makeCommit,signingKey}=require('../tools/update.cjs')
 const {parts}=require('../src/update-channel')
 async function main(){
  const repo=fs.mkdtempSync(path.join(os.tmpdir(),'sticker-release-'))
+ const copy=fs.mkdtempSync(path.join(os.tmpdir(),'sticker-output-'))
  try{
   const git=(...args)=>execFileSync('git',args,{cwd:repo,encoding:'utf8'}).trim()
   git('init','--bare','--quiet','--object-format=sha1')
   assert.throws(()=>signingKey(path.resolve(__dirname,'../config/updates.json')),/outside/)
-  const build=await inspect()
+  const dist=path.resolve(__dirname,'../dist')
+  for(const name of ['h5','update'])fs.cpSync(path.join(dist,name),path.join(copy,name),{recursive:true})
+  const build=await inspect(path.join(copy,'update'))
   const initial=makeCommit(build,Buffer.from('{"test":1}\n'),null,repo)
   const next=makeCommit(build,Buffer.from('{"test":2}\n'),initial,repo)
   assert.equal(git('rev-parse',next+'^'),initial)
@@ -20,7 +23,11 @@ async function main(){
   assert.equal(git('diff','--name-only',initial,next),'stable.json')
   assert.equal(git('show',initial+':stable.json'),'{"test":1}')
   assert.equal(git('show',next+':stable.json'),'{"test":2}')
+  fs.appendFileSync(path.join(copy,'update/parts/book.json'),' ')
+  assert.throws(()=>makeCommit(build,Buffer.from('{}'),next,repo),/Changed part: book/)
   console.log('PASS isolated data-only update tree, original commit, exact object IDs and incremental publish')
- }finally{fs.rmSync(repo,{recursive:true,force:true})}
+ }finally{
+  for(const dir of [repo,copy])fs.rmSync(dir,{recursive:true,force:true})
+ }
 }
 main().catch(e=>{console.error(e.stack.slice(0,450));process.exitCode=1})

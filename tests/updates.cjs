@@ -117,7 +117,26 @@ async function test(){
   await shot('in-game')
   await act('close');await act('close');await act('home')
   assert.equal(await saved(),progress)
+  const notice=button('newEdition')
+  assert.equal(await notice.locator('span').textContent(),'更新已下载')
+  await p.evaluate(()=>document.fonts.ready)
+  const fits=await notice.evaluate(el=>{
+   const span=el.querySelector('span'),label=span.textContent
+   const range=document.createRange()
+   const results=[label,'正在检查文件'].map(text=>{
+    span.textContent=text
+    range.selectNodeContents(span)
+    return range.getBoundingClientRect().height<el.getBoundingClientRect().height*.7 &&
+     el.scrollWidth<=el.clientWidth && span.scrollWidth<=span.clientWidth
+   })
+   span.textContent=label
+   return results
+  })
+  assert.deepEqual(fits,[true,true],'首页下载提示和最长的检查提示都应完整显示在一行')
+  await shot('notice')
   await act('newEdition');await status('ready')
+  assert.notEqual(await p.locator('.sheet.updates').evaluate(el=>getComputedStyle(el,'::before').backgroundColor),
+   'rgba(0, 0, 0, 0)','纸纹加载期间更新窗口也应有底色')
   assert.equal(await button('applyUpdate').isDisabled(),true,'回到首页仍保护未完成的一局')
   await p.evaluate(()=>StickerUpdate.apply())
   assert.equal(await saved(),progress)

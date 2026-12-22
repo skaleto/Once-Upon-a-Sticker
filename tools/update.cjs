@@ -40,19 +40,20 @@ async function inspect(dir=output){
  assert.equal(build.publicKey,settings.publicKey)
  const {html,...config}=build
  assert.ok(page.includes('id="sticker-config">'+JSON.stringify(config)+'</script>'),'Reader configuration mismatch')
- const files={},bytes={}
- for(const name of parts){
-  const content=fs.readFileSync(path.join(dir,'parts',name+'.json'))
+ // Give Git the files directly. A synchronous pipe can stall on large JSON assets.
+ const files={},paths=parts.map(name=>path.resolve(dir,'parts',name+'.json'))
+ const ids=git('hash-object','--no-filters','--',...paths).split('\n')
+ assert.equal(ids.length,parts.length)
+ for(const [i,name] of parts.entries()){
+  const content=fs.readFileSync(paths[i])
   await part(content,build.parts[name])
   const start=Buffer.from('id="part-'+name+'">')
   const offset=page.indexOf(start)
   assert.ok(offset>=0&&page.subarray(offset+start.length,offset+start.length+content.length).equals(content),
     'The download must match the installed game: '+name)
-  const blob=run('git',['hash-object','--stdin'],content)
-  files[name]={...build.parts[name],blob}
-  bytes[name]=content
+  files[name]={...build.parts[name],blob:ids[i]}
  }
- return {files,bytes,runtime:build.runtime}
+ return {files,paths,runtime:build.runtime}
 }
 async function sign(notes,build){
  if(!notes||notes.length>240||/[\x00-\x1f<>]/.test(notes))throw Error('Supply a short, plain-text release note (1–240 characters)')
@@ -75,9 +76,10 @@ async function validate(build,encoded){
 function makeCommit(build,encoded,parent,cwd=root){
  const object=content=>run('git',['hash-object','-w','--stdin'],content,cwd)
  const tree=rows=>run('git',['mktree'],rows.sort().join('\n')+'\n',cwd)
- const children=parts.map(name=>{
-  const id=object(build.bytes[name])
-  assert.equal(id,build.files[name].blob)
+ const ids=run('git',['hash-object','-w','--no-filters','--',...build.paths],undefined,cwd).split('\n')
+ const children=parts.map((name,i)=>{
+  const id=ids[i]
+  assert.equal(id,build.files[name].blob,'Changed part: '+name)
   return '100644 blob '+id+'\t'+name+'.json'
  })
  const top=tree(['040000 tree '+tree(children)+'\tparts','100644 blob '+object(encoded)+'\tstable.json'])

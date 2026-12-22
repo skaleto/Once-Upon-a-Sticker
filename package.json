@@ -1,6 +1,6 @@
 {
   "name": "once-upon-a-sticker",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "description": "从前有张贴纸 · Once Upon a Sticker",
   "engines": { "node": ">=22.12" },
