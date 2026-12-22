@@ -1,0 +1,327 @@
+/* 同一本书 · 一次印刷。贴放目标只负责命中，活动的纸面本身包含所有图案。 */
+:root[data-tone="0"]{--deep:#f7ecd7;--type:#f9eedc;--mark:#945331;--accent:#485e76;--accent-end:#35465d;--side-a:#f2dfc37d;--side-b:#e2c6a176}
+#album .spread,.archivePaper .spread{background:none}
+.press-sheet{position:absolute;left:calc(-1 * var(--pressPad));top:calc(-1 * var(--pressPad));width:var(--sheetWidth);height:var(--sheetHeight);pointer-events:none}
+#album.flipping{z-index:8}
+#album.flipping #stickers,#album.flipping #paperfx,#album.flipping #edges{visibility:hidden}
+#stickers .piece .stick,#stickers .piece .ed-mark,#stickers .piece:hover .stick{opacity:0;transform:none;filter:none;transition:none}
+#stickers .piece:focus-visible{outline:2px dotted #51678d;outline-offset:-12px;border-radius:50%}
+#stickers .piece{will-change:auto}
+#leaffx,.archiveFold{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:visible;transform-style:flat;perspective:none}
+.moving-leaf,.fold-shadow{width:1548px;height:970px;position:absolute;left:calc(50% - 774px);top:calc(50% - 485px);pointer-events:none}
+.moving-leaf{filter:drop-shadow(0 1px .9px #48392b4d)}
+.corner-tab{position:absolute;top:624px;width:64px;height:67px;cursor:grab;filter:drop-shadow(-1px -1px 1px #3a25172d)}
+.corner-tab:before,.corner-tab:after{position:absolute;content:'';right:0;bottom:0;width:62%;height:63%;transition:width .22s,height .22s;transform:rotate(-4deg)}
+.corner-tab:before{background:#594a3942;clip-path:polygon(7% 12%,95% 0,0 100%);filter:blur(2px)}
+.corner-tab:after{background:linear-gradient(135deg,#decba900 20%,#ddc39dad 35%,#fff1d3 49%,#e7cea6 57%,#f7e6c8 88%),var(--note) 50%/cover;clip-path:polygon(15% 16%,96% 0,3% 93%);transform-origin:bottom right}
+.corner-tab:hover:before,.corner-tab:hover:after{width:98%;height:99%}
+.corner-tab.curl-go{left:1136px}
+.corner-tab.curl-back{left:68px;transform:scaleX(-1)}
+#pageTools:has(.corner-tab:hover) .pageArrow:not(:disabled){opacity:.7}
+#pageTools .pageArrow{cursor:grab}
+#pageTools .pageArrow:disabled{opacity:0}
+#pageTools .pageArrow:before{background:none;box-shadow:none}
+#pageTools .pageArrow svg{color:#5c4739;opacity:.76;filter:drop-shadow(0 1px 1px #fcdfb0)}
+#pageTools .pageArrow:hover svg{opacity:1}
+#pageTools .pageTag{font-size:18px;gap:14px;background:var(--slip);padding:0 43px;height:48px;top:116px;box-shadow:1px 2px 2px #33271b38;clip-path:polygon(4% 1%,99% 0,96% 18%,100% 97%,1% 100%,3% 77%,0 1%)}
+#pageTools .pageTag:before,#pageTools .pageTag:after{transform:none;width:2px;top:8px;background:#846a4761}
+#pageTools .pageTag:before{left:23px}
+#pageTools .pageTag:after{right:23px}
+#edges .first-note{width:436px;left:343px;right:auto;top:76px;transform:none;box-shadow:none;background:transparent;padding:15px 0;text-align:center;color:#493c33;text-shadow:0 1px 2px #f5e6cd7a}
+#edges .first-note:before{content:none}
+#edges .first-note b{font-size:32px;letter-spacing:7px;opacity:.92}
+#edges .first-note p{font:20px var(--song);color:#4d443a}
+#edges .first-note span{font-size:18px;padding-top:10px}
+#album:has([data-paper="3"]) .first-note:before{content:'';width:auto;height:auto;inset:-14px -23px;transform:none;z-index:-1;clip-path:none;background:radial-gradient(ellipse 63% 69% at 50% 47%,#2a304dc4 54%,#35385957 76%,transparent)}
+#album:has([data-paper="3"]) .first-note :is(b,p,span){color:#fff1d6;text-shadow:0 1px 2px #1c2546}
+#album:has([data-paper="3"]) .first-note span{border-color:#e2cab787}
+#table.shopping #album,#table.shopping #stats{pointer-events:none}
+#stage:has(.shopping) #tools{pointer-events:none}
+#stage:has(.shopping) #table{z-index:15}
+/* 纸签、印记和计数 */
+:root[data-tone] #table #stats{
+ top:146px;left:1255px;width:306px;height:506px;isolation:isolate;
+ color:#393d4b;border-radius:0;box-shadow:none;background:transparent;transform:none;
+ padding:38px 26px 25px;filter:drop-shadow(1px 2px 1px #35283238) drop-shadow(3px 7px 7px #29243b26)
+}
+:root[data-tone] #table #stats:before{content:'';position:absolute;inset:0;width:auto;height:auto;transform:none;opacity:1;z-index:-1;
+ background:linear-gradient(125deg,var(--side-a),var(--side-b)),var(--note) center/cover;
+ clip-path:polygon(2% 2%,24% 1.4%,43% 1.8%,59% 1%,83% 1.7%,97% 1.3%,96.8% 18%,97.4% 45%,97% 58%,98% 95%,88% 95.8%,84% 96.1%,72% 95.8%,50% 99.6%,27% 96.4%,2% 96%,2.25% 78%,1.8% 44%)}
+#stats:after{content:'';position:absolute;z-index:-1;inset:6px 8px 15px 7px;pointer-events:none;
+ background:var(--land-2) 85% bottom/auto 54% no-repeat;opacity:.48;mix-blend-mode:multiply;
+ -webkit-mask-image:linear-gradient(0deg,#000c,transparent 49%);mask-image:linear-gradient(0deg,#000c,transparent 49%)}
+#stats .pin{position:absolute;top:2px;left:0;width:100%;height:14px;border-radius:6px;background:linear-gradient(#6a4b33,#ba8752 30%,#95683d 58%,#67442e 95%);box-shadow:1px 2px 2px #402d2455}
+#stats .pin:before,#stats .pin:after{content:'';position:absolute;top:-1px;width:13px;height:17px;background:linear-gradient(#84613c,#e1ba71,#96703f 88%);border-radius:4px}
+#stats .pin:before{left:14px}#stats .pin:after{right:14px}
+#stats .heading{font-size:23px}
+#stats .meter{margin:13px 0 19px;gap:4px;width:222px;height:13px}
+#stats .meter i{clip-path:polygon(4% 9%,95% 0,100% 95%,5% 100%)}
+#stats .rule-caption{display:flex;align-items:center;gap:7px;font:19px var(--song);color:#635044}
+#stats .orn{width:55px;height:23px;color:#806744}
+#stats .rule-text{width:262px;height:90px;gap:6px;flex-direction:column;white-space:normal;font:20px/1.4 var(--body);color:#393d4b}
+#stats .rule-text strong{font:32px var(--brush);letter-spacing:6px;color:#855035}
+#stats .rule-text:hover strong{text-shadow:1px 1px 2px #c4884c4d}
+#stats .rule-text span{display:block}
+.folio-index{width:222px;text-align:left;margin-top:13px}
+.leaf-link{display:flex;justify-content:flex-start;align-items:center;gap:12px;font:21px var(--song);height:54px;border-top:1px solid #68524036;color:#37465a;width:100%}
+.leaf-link .ico{width:24px;height:24px}
+.leaf-link .ico:nth-child(2){width:17px;margin-left:auto}
+.leaf-link.waiting{font:18px var(--body);color:#54473d}
+button.leaf-link:hover{color:#843e29;transform:translateX(3px)}
+#stats #attack{left:42px;bottom:50px;width:222px;height:67px;border-radius:2px 6px 5px 4px;transform:rotate(-1deg);font:36px var(--brush);letter-spacing:7px;box-shadow:1px 1px 1px #3e2b1c48,3px 5px 5px #30252126}
+#attack:before{content:'';position:absolute;inset:5px 6px 6px 5px;border:1px solid #f3e5bf60;border-radius:7px 3px 8px 2px}
+#stats #attack:hover{transform:rotate(1deg) translateY(-4px);filter:brightness(1.1)}
+#stats #attack:active{transform:translateY(1px)}
+#stats.live .meter{margin-bottom:9px}
+#stats.live .damageTitle{margin-top:13px}
+#stats.live .line{margin:7px 0 14px}
+#stats.live .damage{min-height:74px}
+#stats.live .compare{margin-top:0}
+#commands{position:absolute;right:50px;bottom:55px;width:255px;display:flex;align-items:center;justify-content:center;color:var(--deep);font:23px var(--song)}
+.undo-link{gap:10px;letter-spacing:3px;padding:12px}
+.undo-link:disabled{opacity:.54}
+.undo-link .ico{width:27px;height:27px}
+.undo-link:hover{transform:translateX(-4px)}
+.battle :is(#hand,#dock,#commands){visibility:hidden}
+.battle #stats .actionsLive{z-index:4}
+
+/* 贴纸铺。用同一幅山水的远近景裱出长卡，卡肩有纸张本身的厚度。 */
+.store-overlay{position:absolute;isolation:isolate;pointer-events:auto;z-index:16}
+#market.store-overlay{z-index:16;pointer-events:auto}
+.store-overlay.retreat{z-index:11;pointer-events:none}
+.store-overlay.retreat *{pointer-events:none!important}
+.market-top{position:absolute;left:58px;right:58px;top:32px;height:83px;color:#fff0d7;display:flex;align-items:center;justify-content:space-between}
+.market-top h2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);letter-spacing:12px;text-indent:12px;font:58px var(--brush);display:flex;align-items:center;gap:20px;color:#fff4db;text-shadow:1px 2px 3px #222a4280}
+.market-top h2:before,.market-top h2:after{content:'';display:block;width:125px;height:13px;background:#f8dda9af;clip-path:polygon(0 57%,80% 42%,88% 44%,94% 0,100% 50%,94% 98%,88% 57%,30% 64%)}
+.market-top h2:after{transform:scaleX(-1)}
+.market-top img,.purse img,.sell-target img,.ticket-actions img{width:35px;height:35px;filter:drop-shadow(0 1px 1px #422b286b) saturate(1.15)}
+.market-top>div:first-child,.purse{display:flex;gap:10px;align-items:center;justify-content:center}
+.market-top>div:first-child b,.purse b{font:700 38px var(--num)}
+.redraw{font:27px var(--song);gap:10px;background:none;letter-spacing:1px}
+.redraw .ico{width:28px;height:28px;transition:transform .45s}
+.redraw b{font:700 31px/1 var(--num)}
+.redraw img{width:28px;height:28px}
+.redraw:disabled{opacity:.61}
+.redraw:hover .ico{transform:rotate(-30deg)}
+.store-overlay .store-row{left:0;top:147px;width:100%;height:421px;gap:18px;align-items:center}
+.store-overlay .empty{width:234px;height:405px;background:linear-gradient(#2431491c,#1d304137);border:1px dashed #ebd3ab70;box-shadow:inset 0 2px 6px #16233915;pointer-events:none}
+.store-overlay .empty .stamp{background:none;color:#f7e6ce;box-shadow:inset 0 0 0 2px #efd7b4ab,inset 0 0 0 5px #d8c39b41;transform:rotate(12deg);opacity:.86}
+.shop-hint{position:absolute;width:100%;top:619px;letter-spacing:1px;text-align:center;color:#fff1d9;font:21px var(--song);text-shadow:0 1px 3px #27282f88}
+
+
+.store-overlay.selling .shop-hint{opacity:0}
+
+/* 手牌、奖励、详情与商店共用正面。比例和文字大小随可用空间变化。 */
+:root[data-tone] body .card{--font:19px;--face-sz:177px;--art-y:43px;--item-w:234px;--item-h:405px;
+ width:var(--item-w);height:var(--item-h);border-radius:9px 8px 9px 8px;
+ background:linear-gradient(126deg,#fff0d497 6%,#f8e6c6ae 59%,#f2e0bea8 86%),var(--note) center/cover;
+ box-shadow:inset 0 1px 1px #fff6dccc,0 1px 1px #9e805c,0 3px 1px #b6a084,0 4px 2px #271e2967,2px 10px 15px #17213751;
+ transform-origin:50% 90%;transition:transform .24s,filter .26s,box-shadow .27s}
+.card .view{background:var(--scene) 49% 0/auto 68% no-repeat;
+ mask-image:linear-gradient(#000 0 37%,#000c 47%,#0000 59%);-webkit-mask-image:linear-gradient(#000 0 37%,#000c 47%,#0000 59%)}
+.card .view:before{background:linear-gradient(100deg,#f7eddb94 0%,#f8edcd24 28%,transparent 56%),linear-gradient(175deg,#f6e9cf7d,transparent 29%)}
+.card .card-fibre{inset:0;z-index:1;overflow:hidden;border-radius:inherit}
+.card .card-fibre:before{content:'';position:absolute;inset:0;background:var(--note) center/cover;opacity:.18;mix-blend-mode:multiply}
+.card .card-fibre:after{content:'';position:absolute;left:0;right:0;bottom:0;height:10%;background:linear-gradient(90deg,var(--q-light),var(--q-thin),var(--q-light));opacity:.62;clip-path:polygon(0 6%,17% 3%,45% 2%,63% 7%,78% 3%,100% 0,100% 100%,0 100%)}
+.card .pname{top:4.5%;left:4.4%;font:32px/1.1 var(--brush);letter-spacing:3px;color:#2f3747;text-shadow:0 1px 3px #fcebd3,0 0 5px #f4ede4}
+.card .price{right:6%;top:3.5%;color:#5c401f;font-size:29px;gap:6px;text-shadow:0 0 5px #fffce3}
+.card .price img{width:27px;height:27px}
+.card .pic{top:var(--art-y);width:var(--face-sz);height:var(--face-sz);left:56.8%}
+.card .pic .print{filter:drop-shadow(.8px 2px 1px #47281e49) drop-shadow(1px 5px 4px #46332324)}
+.card .family,.card .rank-gems{font:18px var(--song);letter-spacing:1.5px;height:7%;top:54.5%;bottom:auto}
+.card .family{left:8%;border-bottom:2px dotted color-mix(in srgb,var(--q-mid) 50%,transparent)}
+.card .rank-gems{right:8%;left:auto;transform:none;font:18px/1 Georgia,serif}
+.card .summary{top:63%;left:7%;right:6%;bottom:11%;display:block;text-align:left;text-wrap:pretty;color:#343a43;
+ font:var(--font)/1.35 var(--body);z-index:2}
+.card .summary b,.card-notes p b{font:700 1.13em/.9 var(--num);color:#893d27}
+.card .card-limit,.card .cost{bottom:0;height:9.8%;display:flex;align-items:center;justify-content:center;gap:5px;right:8%;z-index:2;font:17px var(--body);color:#414152}
+.card .card-limit{left:8%;right:auto}
+.card .cost b{font-size:22px}
+.card .cost.free{color:#644733}
+.card .pic .ed-mark{bottom:1%;right:1%;font-size:18px}
+.store-row .card:hover:not(:disabled),.store-row .card:focus-visible{transform:translateY(-12px) rotate(0) scale(1.054);z-index:8;box-shadow:0 3px 2px #ae9073,0 5px 5px #1e283a5e,1px 15px 19px #18213875}
+.card.grabbed{opacity:.23}
+.card.faint .price{color:#923d25}
+.card.faint .price img{filter:saturate(.23) brightness(.8)}
+.card.faint .pic{opacity:.89}
+#hand .card:active{transform:none}
+
+/* 书案下沿。停在手牌上时露出整张卡，文字不会随着鼠标缩回去。 */
+#dock,#hand{position:absolute;z-index:18;color:var(--deep);pointer-events:none}
+#dock{left:16px;bottom:0;width:268px;height:199px;display:flex;gap:11px;flex-flow:column;align-items:center;justify-content:center;padding-bottom:28px}
+#dock .purse{padding-left:48px;transition:opacity .2s}
+#dock .purse img{width:32px;height:32px}
+#dock .purse b{font-size:34px}
+.shop-toggle{background:var(--indigo);pointer-events:auto;display:flex;align-items:center;color:#ffefd0;width:223px;height:75px;border-radius:5px 4px 6px 9px;box-shadow:0 2px 2px #31375178,1px 4px 6px #34293825;
+ transform:rotate(-1deg);font:36px var(--brush);letter-spacing:6px;padding:0 0 0 66px}
+.shop-toggle:before{content:'';position:absolute;inset:5px;border:1px solid #f5dfb566;border-radius:7px 3px 8px}
+.shop-cards{position:absolute;left:-13px;top:-32px;transform:rotate(-9deg);width:106px;height:108px;filter:drop-shadow(2px 4px 2px #1f263e47);transition:transform .29s}
+.shop-cards img{width:100%;height:100%}
+.shop-toggle:hover .shop-cards{transform:translateY(-7px) rotate(-15deg)}
+.shop-toggle:hover{transform:rotate(1deg) translateY(-3px)}
+.shopping .shop-toggle{background:var(--slip);color:#383f55}
+.shopping .shop-toggle:before{border-color:#79644350}
+.shopping #dock .purse{visibility:hidden}
+.sell-target{position:absolute;inset:21px 4px 23px 16px;display:flex;gap:10px;align-items:center;justify-content:center;opacity:0;background:none;color:#56332d;transform:scale(.88) rotate(-3deg);transition:transform .14s,opacity .18s}
+.sell-target b{font:29px var(--song)}
+.can-sell .sell-target{opacity:1}
+.can-sell #dock .purse,.can-sell .shop-toggle{opacity:0}
+.can-sell #dock.catching .sell-target{opacity:0;transition:none}
+#hand{bottom:0;left:300px;width:1035px;height:183px}
+.fan-base{position:absolute;top:3px;left:0;right:0;display:flex;align-items:center;justify-content:center;font:21px var(--song);letter-spacing:2px;gap:16px}
+.fan-base i{position:relative;width:86px;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.65}
+.fan-base i:after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;background:currentColor;transform:rotate(45deg)}
+.fan-base i:last-child{transform:scaleX(-1)}
+.fan-blank{width:452px;margin:56px auto 0;display:flex;align-items:center;justify-content:center;gap:23px;font:20px var(--song);padding:23px;color:var(--type);opacity:.78}
+.fan-blank img{width:79px;height:79px;transform:rotate(-9deg);filter:drop-shadow(0 2px 1px #29334426)}
+
+.held-card{position:absolute;pointer-events:auto;left:calc(50% - 92px + var(--offset));top:calc(39px + var(--sag));width:184px;height:315px;transform-origin:50% 88%;transform:rotate(var(--pitch));transition:transform .24s,translate .24s;cursor:grab}
+#hand .card{--item-w:184px;--item-h:315px;--art-y:35px;--face-sz:135px;--font:15px;transform:none;display:block}
+#hand .pname{font-size:25px}
+#hand .family,#hand .rank-gems,#hand .card-limit,#hand .cost{font-size:14px}
+#hand .cost b{font-size:17px}
+#hand .held-card:hover,#hand .held-card:focus-within{transform:rotate(0) translateY(calc(-165px - var(--sag))) scale(1.08);z-index:5}
+#hand .held-card:hover:after{content:'';position:absolute;inset:100% 0 auto;height:205px;pointer-events:auto}
+.is-dragging #hand .held-card:hover{transform:rotate(var(--pitch));z-index:auto}
+
+.fan-prev,.fan-next{position:absolute;top:102px;width:45px;height:52px;pointer-events:auto}
+.fan-prev{left:-19px;transform:rotate(180deg)}.fan-next{right:-19px}
+.fan-prev:disabled,.fan-next:disabled{opacity:.32}
+#drag .dragmsg{z-index:3;min-width:max-content;max-width:740px;pointer-events:none;font:19px var(--body)}
+#drag .dragmsg.bad{background:#754735}
+#toasts{z-index:121}
+#hand:has(.held-card:hover){z-index:21}
+
+/* 拆下的卡片和随书笺注 */
+.sheet.cardinfo{width:961px;min-height:525px;display:flex;gap:72px;align-items:center;text-align:left;
+ padding:48px 62px 48px 54px;background:linear-gradient(128deg,#ebd5b664 22%,#f4e2c794 92%),var(--note) 50%/cover}
+.full-card{flex:none;width:271px;display:flex;align-items:center;justify-content:center;transform:rotate(-4deg) scale(1.17)}
+.card-notes{min-width:0;flex:1}
+.from-place{display:block;font:19px var(--song);color:#725036;letter-spacing:1px}
+.card-notes h2{justify-content:flex-start;font:55px var(--brush);color:#343d54;margin:11px auto 7px}
+.card-notes .tags{display:flex;align-items:center;gap:15px;font:20px var(--body);color:#4b4f5f}
+.card-notes .tags b{font:21px var(--song)}
+.card-notes .tags i{width:7px;height:7px;background:#835639;transform:rotate(45deg)}
+.card-notes p{margin-top:22px;font:23px/1.62 var(--body);color:#333a45}
+.ticket-stamp{margin:10px 0 0;font:20px var(--body)}
+.ticket-stamp b{font:20px var(--brush);color:#faf0d9;background:#90513e;padding:2px 4px;margin-right:7px}
+.reading{border-top:1px solid #7e61463b;margin:17px 0 0;padding:17px 0 0;font:20px/1.58 var(--body);color:#544e47}
+.ticket-actions{display:flex;gap:17px;align-items:center;justify-content:flex-end;margin-top:27px}
+.ticket-actions .plaque{width:auto;min-width:188px;padding:0 25px;font:27px var(--brush);letter-spacing:1px}
+.ticket-actions .plaque img{width:28px;height:28px}
+.ticket-actions .penniless{color:#83402d;font:22px var(--song)}
+.sheet.layers{width:1392px;height:794px;padding:47px 54px 48px}
+.layerlist{display:flex;flex-wrap:wrap;gap:22px 19px;justify-content:center;align-content:flex-start;padding:21px 9px;overflow-y:auto;max-height:591px;touch-action:pan-y}
+.layerlist .card{--item-w:222px!important;--item-h:394px!important;--face-sz:164px!important;--font:18px!important;cursor:pointer}
+.sheet:has(.giftRow){width:1060px;padding:36px 76px 33px}
+.sheet:has(.giftRow) h2{font-size:43px;margin-bottom:4px}
+.sheet:has(.giftRow) .foot{margin-top:22px}
+.sheet:has(.giftRow) .prizes{margin-top:13px}
+.giftRow{margin-top:10px;gap:51px}
+.giftRow .card{cursor:pointer}
+.giftRow .giftFlag{height:26px}
+.sheet .giftRow .summary{font-size:19px}
+.sheet.leafbook,.sheet.keepsheet{height:820px;width:1300px;padding:44px 66px 36px}
+.leafbook .relicCaption{display:flex;align-items:center;justify-content:center;gap:17px;font:22px var(--song);color:var(--pencil)}
+.leafbook .relicCaption i{width:5px;height:5px;background:#778899;transform:rotate(45deg)}
+.leafbook .relicCaption b{font:31px var(--brush);color:var(--pencil)}
+.sheet .archivePaper{margin:37px auto 46px}
+.archivePaper+.foot{margin-top:54px}
+.sheet.leafbook .foot{margin:53px auto 0;gap:46px;color:var(--pencil);font:22px var(--song)}
+.page-step{gap:6px;letter-spacing:2px;padding:10px 13px}
+.page-step.back .ico{transform:rotate(180deg)}
+.page-step:disabled{opacity:.44}
+.card-print{transform:scale(.737) rotate(1.8deg)}
+.songlist h3{font:28px var(--brush);letter-spacing:3px;color:#71452f;margin:26px 0 9px}
+.songlist p{font:20px/1.68 var(--body);color:#424653}
+.songlist{margin:15px auto 0}
+.collection .latest{font:20px var(--song)}
+
+/* The fan extends below the desk. Focus and touch clicks can't scroll the stage. */
+html,body,#stage{overflow:clip}
+#hand .held-card:hover:after{pointer-events:none}
+#stage:has(#dialog:not([hidden])) .held-card{transform:rotate(var(--pitch))}
+#stage:has(#dialog:not([hidden])) .held-card:hover{transform:rotate(var(--pitch))}
+
+/* 只记已经生效的内容，依次落在书案下沿。 */
+#echoes{position:absolute;pointer-events:none;top:688px;left:0;width:1258px;height:176px;display:none;align-items:center;justify-content:center;gap:40px}
+.battle #echoes{display:flex}
+.echo{position:relative;min-width:104px;height:162px;flex:none;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;color:var(--deep)}
+.echo img{width:84px;height:84px;filter:drop-shadow(1px 3px 1px #2c2b3a32);transform:rotate(-6deg)}
+.echo:nth-child(even) img{transform:rotate(5deg)}
+.echo:before{content:'';position:absolute;top:52px;left:-31px;width:22px;height:12px;clip-path:polygon(0 44%,70% 44%,70% 0,100% 50%,70% 100%,70% 59%,0 59%);background:var(--deep);opacity:.7}
+.echo:first-child:before{display:none}
+.echo b{font:24px var(--brush);letter-spacing:1px}
+.echo em{display:block;white-space:nowrap;font:17px var(--body);line-height:28px;color:var(--type)}
+.echo:is(.hit,.mult,.flame,.blast,.bolt,.add) em{font:700 27px/28px var(--num);color:#873d24}
+.echo:is(.hit,.add) em{color:#183a67}.echo:is(.mult,.bolt) em{color:#533358}
+:root[data-tone="0"] .echo em{color:#ffedc2}
+.echo:not(:last-child){opacity:.82;scale:.92}
+.battle #pageTools .pageArrow,.battle #pageTools .corner-tab{visibility:hidden}
+#stats.live .damage{color:#203554}
+#stats.live .compare{font-size:18px;letter-spacing:0;max-width:260px;white-space:normal;line-height:1.2}
+
+.archivePaper{pointer-events:auto}
+.archivePaper .spread{pointer-events:none}
+/* 笺注从放大的卡背探出。余白上只有一角与卡面相接的水墨。 */
+.sheet:not(.albumGuide){isolation:isolate;background:none;border-radius:0}
+.sheet:not(.albumGuide):before{
+ content:'';position:absolute;inset:0;z-index:-2;pointer-events:none;background:var(--page-stock);
+ clip-path:polygon(.6% 1.1%,3% .46%,11% .7%,15% .52%,31% .92%,43% .25%,46% .67%,53% .32%,70% .5%,85% .16%,97% .34%,99.55% .86%,99.42% 13%,99.8% 36%,99.6% 43%,99.81% 69%,99.36% 91%,99.61% 98.7%,93% 99.46%,82% 99.14%,71% 99.4%,64% 99%,48% 99.56%,38% 99.4%,23% 99.92%,15% 99.42%,6% 99.6%,1% 99.1%,.37% 96%,.6% 78%,.25% 63%,.53% 53%,.36% 31%,.68% 17%);
+}
+.sheet:not(.albumGuide):after{content:'';position:absolute;inset:6px 8px;z-index:-1;pointer-events:none;
+ background:var(--land-2) left 97% / 65% auto no-repeat,var(--land-1) right top / 61% auto no-repeat;opacity:.44;mix-blend-mode:multiply;
+ mask-image:radial-gradient(ellipse 35% 41% at 3% 96%,#000,transparent 96%),radial-gradient(ellipse 28% 49% at 100% 0,#000,transparent 97%)}
+/* Keep the close tab under the fingertip, even early in the entrance. */
+.sheet:not(.albumGuide):has(>.round[data-do=close]){
+ transform-origin:calc(100% - 50px) 33px;animation-name:pinned-paper}
+@keyframes pinned-paper{from{opacity:0;transform:scale(.982) rotate(-1.05deg)}to{opacity:1;transform:none}}
+.sheet:not(.albumGuide)>.round[data-do=close]{
+ right:27px;top:-3px;width:46px;height:72px;align-items:flex-start;padding-top:18px;background:var(--indigo);
+ color:#ffefd2;border-radius:0;clip-path:polygon(1% 0,99% 0,100% 100%,50% 81%,0 100%);transform-origin:50% 0}
+.sheet:not(.albumGuide)>.round[data-do=close]:hover{transform:none;filter:brightness(1.18)}
+.sheet:not(.albumGuide)>.round[data-do=close] svg{width:24px;height:24px}
+.sheet .plaque{border-radius:4px 7px 3px 6px}
+.sheet .plaque:not(.pale):before{content:'';position:absolute;inset:4px 6px;border-radius:6px 2px 6px 3px;border:1px solid #ffeac750}
+.sheet.cardinfo{width:972px;min-height:486px;padding:54px 63px 49px 51px;gap:54px}
+.sheet.cardinfo:before{left:115px;transform:rotate(.55deg);background:linear-gradient(112deg,#ecd7b5c9 23%,#f6e7c99e 62%,#f7e4bf6c),var(--note) 50%/cover}
+.sheet.cardinfo:after{left:126px;inset-block:12px 6px;background:var(--scene) right top / 69% auto no-repeat;opacity:.76;mask-image:radial-gradient(ellipse 55% 69% at 100% 0,#000,transparent 92%)}
+.sheet.cardinfo .full-card{transform:rotate(-5.25deg) scale(1.32);animation:card-dealt .36s cubic-bezier(.24,.78,.15,1.02)}
+@keyframes card-dealt{from{translate:53px 10px;rotate:7deg;scale:.93}to{translate:0 0;rotate:0deg;scale:1}}
+.card-notes{padding-left:15px}
+.card-notes .from-place{letter-spacing:1px}
+.card-notes .reading{border:0;position:relative;padding-top:20px;padding-left:31px}
+.card-notes .reading:before{position:absolute;content:'';left:0;top:23px;display:block;width:21px;height:23px;background:var(--q-ink);clip-path:polygon(50% 0,59% 32%,84% 12%,67% 42%,100% 50%,67% 59%,87% 85%,58% 68%,50% 100%,41% 68%,13% 87%,33% 59%,0 50%,33% 42%,15% 13%,40% 32%)}
+.card-notes .reading:after{
+ content:'';height:1px;position:absolute;inset:0 0 auto;background:linear-gradient(90deg,#8a613878 6%,#805e3129 85%,transparent)}
+.sheet.cardinfo .ticket-actions{justify-content:flex-start;gap:21px}
+.sheet.cardinfo .ticket-actions .pale{background:linear-gradient(135deg,#d5c39a55,#b5946c78),var(--note) 50%/cover;color:#4d3b31}
+.sheet.cardinfo>.round[data-do=close]{background:linear-gradient(147deg,var(--q-mid),var(--q-deep))}
+.sheet.outcome:has(.giftRow):before{background:linear-gradient(135deg,#f4e3c5a3 10%,#ebd9b572),var(--note) center/cover}
+.sheet.outcome:has(.giftRow):after{opacity:.65}
+.outcome:has(.giftRow) .verse:before,.outcome:has(.giftRow) .verse:after{
+ position:absolute;content:'';display:block;top:25px;width:143px;height:107px;background:var(--swallow) center/contain no-repeat;transform:rotate(5deg);left:38px;filter:drop-shadow(1px 2px 1px #4b361f31);pointer-events:none}
+.outcome:has(.giftRow) .verse:after{left:auto;right:47px;top:20px;transform:rotate(2deg);width:119px;height:119px;background-image:var(--sprig)}
+.outcome:has(.giftRow) .resultsum{border:0;position:relative;isolation:isolate}
+.outcome:has(.giftRow) .resultsum:before{content:'';position:absolute;z-index:-1;
+ inset:1px 67px;background:linear-gradient(90deg,transparent,#975f241c 23% 78%,transparent);clip-path:polygon(0 4%,24% 0,44% 7%,63% 0,100% 4%,97% 90%,55% 98%,30% 91%,3% 100%)}
+.giftRow .rewardPick:nth-child(1){transform:rotate(-2deg)}
+.giftRow .rewardPick:nth-child(3){transform:rotate(2deg)}
+
+#commands{z-index:18;color:var(--deep);pointer-events:none}
+#commands button{pointer-events:auto}
+.shopping #commands{color:#ffefcf}
+.is-dragging #commands{visibility:hidden}
+.sheet.layers .layerlist *{touch-action:pan-y}
+#table .fan-prev,#table .fan-next{z-index:6}
+
+.parchments .paper-state{color:#343d4e}
+.card-notes p{text-wrap:balance}
+.card-notes .reading{text-wrap:pretty}
+#stage.locked .corner-tab{opacity:0}
+:root[data-tone] #stage:has(.shopping) #table #commands button:disabled{opacity:.62}
+/* Locate the corners relative to the saved spread, independent of the desk. */
+.archivePaper .corner-tab{top:499px;z-index:4}
+.archivePaper .corner-tab.curl-back{left:-2px}
+.archivePaper .corner-tab.curl-go{left:1066px}
+.archivePaper.flipping .corner-tab{pointer-events:none}

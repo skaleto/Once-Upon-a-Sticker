@@ -1,0 +1,17 @@
+// After building in verify mode, reuse the signed, nonpersistent test host.
+// The production .app contains neither the test driver nor an event injector.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const {execFileSync}=require('node:child_process')
+const home=path.resolve(process.env.TESTDIR)
+const reader=path.resolve(home,'Folio-Test.app/Contents/MacOS/Folio')
+const dir=path.join(home,'native-drag')
+fs.mkdirSync(dir,{recursive:true})
+const read=name=>fs.readFileSync(path.resolve(__dirname,name),'utf8')
+const start=read('wk-case.js').split('// NEXT').slice(0,2)
+fs.writeFileSync(path.join(dir,'wk-case.js'),start.concat(read('wk-drag.js')).join('// NEXT'))
+const log=execFileSync(reader,[dir],{encoding:'utf8',timeout:55500})
+fs.writeFileSync(path.join(dir,'steps.txt'),log)
+assert.ok(log.includes('PASS native hold'))
+assert.ok(log.includes('PASS native scene'))
+assert.ok(log.includes('WebGL')||log.includes('canvas'))
+console.log('PASS WKWebView native gesture sequence, panorama and hero, two-way bending, sale, undo, renderer',log.includes('WebGL')?'WebGL':'Canvas')

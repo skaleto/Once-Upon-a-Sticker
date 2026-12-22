@@ -1,0 +1,60 @@
+/* 残页上留的是这一战的拓印。 */
+.imprint{display:flex;align-items:center;justify-content:center;gap:12px;color:#704830;font:20px/1.4 var(--song);letter-spacing:1px}
+.imprint i{display:inline-grid;place-items:center;background:#985c41;color:#ffefcf;line-height:1;width:31px;height:31px;font:23px var(--brush);transform:rotate(-8deg);border:1px solid #9c5b43;box-shadow:inset 0 0 0 2px #e4c09a;border-radius:25% 21% 15% 22%}
+body:not(.reduced) .outcome .imprint i{animation:ink-mark .32s .12s both}
+@keyframes ink-mark{0%{opacity:0;transform:scale(1.65) rotate(-17deg)}70%{opacity:1;transform:scale(.9) rotate(-5deg)}}
+#stage .sheet.outcome:has(.giftRow){padding-top:30px;padding-bottom:26px}
+#stage .outcome:has(.giftRow) .verse{margin:6px auto 3px}
+#stage .outcome:has(.giftRow) .resultsum{margin-top:9px}
+#stage .outcome:has(.giftRow) .pickheader{margin-top:11px;letter-spacing:1px}
+#stage .outcome:has(.giftRow) .foot{margin-top:16px}
+#stage .leafbook .archivePaper{margin:39px auto 0}
+#stage .leafbook .imprint{margin:29px 0 0}
+#stage .leafbook .foot{margin:9px auto 0}
+.shelf-ways{display:flex;align-items:center;justify-content:center;gap:38px}
+.shelf-ways:empty{display:none}
+#stage .sheet.bindings{width:1280px;min-height:590px;padding:42px 69px 36px}
+#stage .bindings .lead{margin:3px auto 14px;letter-spacing:1px}
+#stage .bindings .bound-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;margin:22px 0 27px}
+#stage .bound-book{display:flex;align-items:center;justify-content:flex-start;gap:17px;padding:23px 4px;border-bottom:1px solid #80573540;color:#374260;text-align:left}
+#stage .bound-book div:last-child{flex:1}
+#stage .bound-book p{font:18px var(--song);margin-top:8px;color:#5f4536}
+#stage .bound-book b{font:36px var(--brush);letter-spacing:1px}
+#stage .bound-book em{font:19px var(--song);color:#8e4e35;margin-left:13px}
+#stage .bound-book small{display:block;color:#6d5946;font:17px var(--song);margin-top:9px}
+#stage .bound-book .little-spread{width:276px;transform:rotate(-2deg);filter:drop-shadow(0 2px 1px #38211366) drop-shadow(0 5px 6px #38211340)}
+#stage .bound-book:nth-child(2n) .little-spread{transform:rotate(1.2deg)}
+#stage .little-spread canvas{display:block;width:100%;height:auto}
+body:not(.reduced) #stage .little-spread{transition:transform .21s}
+#stage .bound-book:is(:focus-visible,:hover) .little-spread{transform:translateY(-3px) scale(1.055)}
+#stage .bindings .foot{gap:40px;font:22px var(--song);color:#564432}
+
+/* 数据来自这一战，纸面未结算时不展示。 */
+#stage .counter .cell #bolts{color:#5a4f82;font-size:31px}
+#stage .sheet.audioSheet{width:1010px;padding:38px 72px}
+#stage .sheet.audioSheet .songlist h3{margin:15px auto 4px;font-size:27px}
+#stage .sheet.audioSheet .songlist p{font-size:19px;line-height:1.53}
+#stage .sheet.audioSheet .foot{gap:34px;margin-top:21px}
+#stage .sheet.thankSounds{width:1080px;padding:46px 71px}
+#stage .source-notes{margin-top:18px;max-height:524px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.68;font:17px/1.65 var(--body);color:#3b4865;user-select:text;touch-action:pan-y}
+#stage .mathrow.mult span{color:#75512f}
+#stage .mathrow.mult strong{color:#884a2f}
+
+/* 右页从上到下排容量、卷中法则、翻阅入口和出战。整备只给一个总数。 */
+#stage #stats:not(.live) .meter{margin:12px auto 18px}
+#stage #stats:not(.live) .rule-text{height:80px;gap:5px;justify-content:center}
+#stage #stats .rule-text strong{display:flex;align-items:center;justify-content:center;gap:10px;font-size:32px;line-height:39px;letter-spacing:2px}
+#stage #stats .rule-text .orn{width:54px;height:22px;letter-spacing:0;color:#93683f}
+#stage #stats .rule-text span{line-height:25px;font-size:19px}
+#stage #stats .folio-index{display:grid;grid-template-columns:1fr 1fr;position:relative;margin-top:13px;border-top:1px solid #94683845}
+#stage #stats .folio-index:before{content:'';position:absolute;left:50%;top:16px;width:1px;height:28px;background:linear-gradient(transparent,#91623c77 28% 72%,transparent)}
+#stage #stats .leaf-link{justify-content:center;gap:7px;height:60px;font:21px var(--song);border:0}
+#stage #stats .leaf-link img.ico{width:32px;height:32px}
+#stage #stats .leaf-link.waiting{color:#544939;opacity:1}
+#stage #stats .leaf-link.waiting img.ico{opacity:.52}
+#stage #stats button.leaf-link:hover{transform:translateY(-2px)}
+#stage #stats .forecast{border-top:1px solid #94683845;width:226px;display:flex;align-items:center;flex-direction:column;gap:1px}
+#stage #stats .forecast .damageTitle{font:21px/28px var(--song);letter-spacing:3px;text-indent:3px;margin:18px auto 0;color:#644730}
+#stage #stats .forecast .damage{font-size:67px;color:#243855;min-height:67px;letter-spacing:-1px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+#stage #stats .forecast .wide{font-size:46px}
+#stage #stats .forecast .long{font-size:35px}

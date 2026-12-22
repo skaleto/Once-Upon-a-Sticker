@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-tone="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#40506c">
+<title>从前有张贴纸 · Once Upon a Sticker</title>
+<style>/*GAME_STYLE*/</style>
+</head>
+<body>
+<main id="stage" aria-label="从前有张贴纸 · Once Upon a Sticker">
+ <div class="desk"></div>
+ <div class="halo"></div>
+ <canvas id="dust" width="1600" height="900"></canvas>
+ <section id="library" aria-label="首页"></section>
+ <section id="table" aria-label="贴纸画册" hidden>
+   <div id="story"></div>
+   <div id="opponent"></div>
+   <div id="lights"></div>
+   <div id="album">
+     <div id="surface" class="spread"><canvas id="inked" class="press-sheet"></canvas></div>
+     <canvas id="paperfx"></canvas>
+     <div id="leaffx"></div>
+     <div id="stickers"></div>
+     <div id="edges"></div>
+   </div>
+   <div id="pageTools"></div>
+   <div id="stats" class="tally"></div>
+   <div class="shop-shade" aria-hidden="true"></div>
+   <section id="market" aria-label="贴纸商店" class="store-overlay" hidden>
+     <div class="scroll-work" aria-hidden="true"><i class="scroll-cloth"></i><i class="roller left"></i><i class="roller right"></i></div>
+     <header class="market-top"><div id="stockmoney"></div><h2>贴纸商店</h2><div class="shop-controls"><div id="restock"></div><button class="shut-store" data-do="shutMarket" aria-label="收起贴纸商店"><img alt="" draggable="false"></button></div></header>
+     <div class="store-row" id="shop-stock"></div>
+
+     <div class="shop-hint">拖到书页或手牌购买　·　点空白处收起</div>
+   </section>
+   <div id="dock"></div>
+   <div id="hand" aria-label="手牌"></div>
+   <div id="commands"></div>
+   <div id="echoes" aria-hidden="true"></div>
+ </section>
+ <nav id="tools" aria-label="游戏工具"></nav>
+ <div id="drops"></div>
+ <canvas id="fx" width="1600" height="900"></canvas>
+ <div id="battleText"></div>
+ <div id="movie"></div>
+ <div id="dialog" hidden></div>
+ <div id="inspect" hidden></div>
+ <div id="drag"></div>
+ <div id="toasts" role="status"></div>
+ <div id="loader"><b>从前有张贴纸</b><div class="trace"><i></i></div><small>正在打开画册…</small></div>
+</main>
+<div id="tilt">请横屏游玩</div>
+<script>/*GAME_CODE*/</script>
+</body></html>

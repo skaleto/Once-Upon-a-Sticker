@@ -1,0 +1,62 @@
+{
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "collections": {
+    "coin": {
+      "author": "Amarikah",
+      "collaborator": "pennomi",
+      "title": "Sack of Gold",
+      "url": "https://opengameart.org/content/sack-of-gold",
+      "recording": "A sack of coins falls onto a table, followed by movement of the loose coins."
+    },
+    "paper": {
+      "author": "StarNinjas",
+      "title": "10 Book Page Flips",
+      "url": "https://opengameart.org/content/10-book-page-flips",
+      "recording": "The creator turning pages of a physical book."
+    }
+  },
+  "source_recordings": {
+    "book_flip.1.ogg": {
+      "collection": "paper",
+      "url": "https://opengameart.org/sites/default/files/book_flips_-_starninjas.zip",
+      "sha256": "461bc5088f312ea4bca1b512c2cd9f3c5cbe9055df321d3c8a98aa061a045df9",
+      "member": "book_flip.1.ogg"
+    },
+    "book_flip.2.ogg": {
+      "collection": "paper",
+      "url": "https://opengameart.org/sites/default/files/book_flips_-_starninjas.zip",
+      "sha256": "4f4fa078fe4ed48f0f8ac8dd4039cefbba83baeb5a60272d68e9fa0fa925e0dc",
+      "member": "book_flip.2.ogg"
+    },
+    "book_flip.3.ogg": {
+      "collection": "paper",
+      "url": "https://opengameart.org/sites/default/files/book_flips_-_starninjas.zip",
+      "sha256": "ba66b947b6f53f557fa8db37413e66a2168c79ced10ca55a8abdfea134550817",
+      "member": "book_flip.3.ogg"
+    },
+    "book_flip.5.ogg": {
+      "collection": "paper",
+      "url": "https://opengameart.org/sites/default/files/book_flips_-_starninjas.zip",
+      "sha256": "3fd510b29e52ea6f47a87472707d1e159b09dfeada5ae9e25a3525071ecc2a6a",
+      "member": "book_flip.5.ogg"
+    },
+    "book_flip.7.ogg": {
+      "collection": "paper",
+      "url": "https://opengameart.org/sites/default/files/book_flips_-_starninjas.zip",
+      "sha256": "3ab4a3d01f038f3d144fbd5869630612a76c611daea8890a3c57f3f21f4e2045",
+      "member": "book_flip.7.ogg"
+    },
+    "book_flip.9.ogg": {
+      "collection": "paper",
+      "url": "https://opengameart.org/sites/default/files/book_flips_-_starninjas.zip",
+      "sha256": "ef84248ff6fed254b7abcd82ad5d1dc21d21062f97698db5e6fd53e62b474d28",
+      "member": "book_flip.9.ogg"
+    },
+    "coins.wav": {
+      "collection": "coin",
+      "url": "https://opengameart.org/sites/default/files/gold_sack.wav",
+      "sha256": "f3f8aaafefa1db77b69a584abd16355f2a04c5c3b24d6551f32a3e042370f958"
+    }
+  }
+}

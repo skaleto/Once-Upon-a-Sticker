@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">从前有张贴纸</string>
+    <color name="indigo">#414D96</color>
+    <style name="StickerTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#40506C</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:colorAccent">#F1D399</item>
+    </style>
+</resources>

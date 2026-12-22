@@ -1,0 +1,938 @@
+{
+ "lift0": {
+  "duration": 0.222,
+  "peak": -15.96,
+  "ceiling": -11.6,
+  "lowpass": 2390,
+  "soften": true,
+  "rms15_limit": -23.6,
+  "sha256": "21a92089d24311f88e4283289a562278eaf4fbc272f7e604f2b3c049ebfda0a0",
+  "edits": [
+   {
+    "source": "实录/182575.mp3",
+    "sha256": "3903d1be196a8b408e8950eded8e35de42a65d92a63c4ca2ea27cdd801493d3e",
+    "start": 0.239,
+    "end": 0.461,
+    "highpass": 170,
+    "lowpass": 3860,
+    "fadein": 0.002,
+    "fadeout": 0.029,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "lift1": {
+  "duration": 0.227,
+  "peak": -12.06,
+  "ceiling": -11.6,
+  "lowpass": 2730,
+  "soften": true,
+  "rms15_limit": -23.6,
+  "sha256": "8f2f4568f215c2ba7cb3af479a1ab583dec15a208f1a527280abec30b5817062",
+  "edits": [
+   {
+    "source": "实录/137246.mp3",
+    "sha256": "46c6dda86bdfac1f5296a2031e9839c76812eaa398c0824446b082619b09424a",
+    "start": 29.609,
+    "end": 29.836,
+    "highpass": 170,
+    "lowpass": 3860,
+    "fadein": 0.002,
+    "fadeout": 0.029,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "lift2": {
+  "duration": 0.222,
+  "peak": -11.69,
+  "ceiling": -11.6,
+  "lowpass": 2730,
+  "soften": true,
+  "rms15_limit": -23.6,
+  "sha256": "5693b41bb7940945dff3be369d4b60949036ce0653fefaf0787084d4653cfb25",
+  "edits": [
+   {
+    "source": "实录/137246.mp3",
+    "sha256": "46c6dda86bdfac1f5296a2031e9839c76812eaa398c0824446b082619b09424a",
+    "start": 29.033,
+    "end": 29.255,
+    "highpass": 170,
+    "lowpass": 3860,
+    "fadein": 0.002,
+    "fadeout": 0.029,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "press0": {
+  "duration": 0.185,
+  "peak": -15.57,
+  "ceiling": -11.5,
+  "lowpass": 3050,
+  "soften": true,
+  "rms15_limit": -23.8,
+  "sha256": "0b2db31fe75b139363757079e0ccfc8f20a8f78b59df1c78a7732098acad48f0",
+  "edits": [
+   {
+    "source": "实录/249578.mp3",
+    "sha256": "ac1d9f691656ceed53a28b918f0beca97554c75d2a7024b01eaee701e394e202",
+    "start": 115.23,
+    "end": 115.415,
+    "highpass": 510,
+    "lowpass": 4350,
+    "fadein": 0.002,
+    "fadeout": 0.045,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "press1": {
+  "duration": 0.185,
+  "peak": -11.5,
+  "ceiling": -11.5,
+  "lowpass": 3050,
+  "soften": true,
+  "rms15_limit": -23.8,
+  "sha256": "c0b69589382c161957f252885f087638b555570ad91defe23116585bb389c514",
+  "edits": [
+   {
+    "source": "实录/249578.mp3",
+    "sha256": "ac1d9f691656ceed53a28b918f0beca97554c75d2a7024b01eaee701e394e202",
+    "start": 104.464,
+    "end": 104.649,
+    "highpass": 510,
+    "lowpass": 4350,
+    "fadein": 0.002,
+    "fadeout": 0.045,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "press2": {
+  "duration": 0.185,
+  "peak": -14.83,
+  "ceiling": -11.5,
+  "lowpass": 3050,
+  "soften": true,
+  "rms15_limit": -23.8,
+  "sha256": "627a7273a79c622f91d4e8f85a360723736b87d7e53be3318c1d8d01fe4deb53",
+  "edits": [
+   {
+    "source": "实录/249578.mp3",
+    "sha256": "ac1d9f691656ceed53a28b918f0beca97554c75d2a7024b01eaee701e394e202",
+    "start": 103.378,
+    "end": 103.563,
+    "highpass": 510,
+    "lowpass": 4350,
+    "fadein": 0.002,
+    "fadeout": 0.045,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "hand0": {
+  "duration": 0.285,
+  "peak": -13.16,
+  "ceiling": -11.5,
+  "lowpass": 3330,
+  "soften": false,
+  "rms15_limit": -23.8,
+  "sha256": "f5dd6afe2d17df228c56d8c3a9271f1bff7ebaf3da2f640cfc64a6ce4b7f201d",
+  "edits": [
+   {
+    "source": "实录/734631.mp3",
+    "sha256": "f11508df6794a01b716501e02f88fa0a4ba494b61f057e09b2e95e890407c234",
+    "start": 27.512,
+    "end": 27.797,
+    "highpass": 151,
+    "lowpass": 4420,
+    "fadein": 0.003,
+    "fadeout": 0.036,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "hand1": {
+  "duration": 0.261,
+  "peak": -13.67,
+  "ceiling": -11.5,
+  "lowpass": 3330,
+  "soften": false,
+  "rms15_limit": -23.8,
+  "sha256": "33f9d3f1552c50d2cd220b5d14d085f1cd309bd74929b9e83adc0f9e66edd675",
+  "edits": [
+   {
+    "source": "实录/734631.mp3",
+    "sha256": "f11508df6794a01b716501e02f88fa0a4ba494b61f057e09b2e95e890407c234",
+    "start": 25.577,
+    "end": 25.838,
+    "highpass": 151,
+    "lowpass": 4420,
+    "fadein": 0.003,
+    "fadeout": 0.036,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "deal0": {
+  "duration": 0.268,
+  "peak": -16.92,
+  "ceiling": -13.8,
+  "lowpass": 3650,
+  "soften": false,
+  "rms15_limit": -25.2,
+  "sha256": "53d6f35ebc6bd966d7c15ac0a82235a596a1e5fff4271c199755b4f80de0bcb3",
+  "edits": [
+   {
+    "source": "实录/591486.mp3",
+    "sha256": "e68fd839e3d19ebe078735be21f3306b545f5f8acf26aa5747b9cdf87c87fecc",
+    "start": 1.147,
+    "end": 1.415,
+    "highpass": 213,
+    "lowpass": 4720,
+    "fadein": 0.006,
+    "fadeout": 0.041,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "deal1": {
+  "duration": 0.274,
+  "peak": -13.8,
+  "ceiling": -13.8,
+  "lowpass": 3650,
+  "soften": false,
+  "rms15_limit": -25.2,
+  "sha256": "12b26d7e5a616484936948b619012e84694ad411c68782f464d3a0dbefe7bcd4",
+  "edits": [
+   {
+    "source": "实录/591486.mp3",
+    "sha256": "e68fd839e3d19ebe078735be21f3306b545f5f8acf26aa5747b9cdf87c87fecc",
+    "start": 2.351,
+    "end": 2.625,
+    "highpass": 213,
+    "lowpass": 4720,
+    "fadein": 0.006,
+    "fadeout": 0.041,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "deal2": {
+  "duration": 0.258,
+  "peak": -13.8,
+  "ceiling": -13.8,
+  "lowpass": 3650,
+  "soften": false,
+  "rms15_limit": -25.2,
+  "sha256": "c4e7c8129fb29297fbe64ab720967d32cfa6f8f303536b9e3f23d8d243b1b1f8",
+  "edits": [
+   {
+    "source": "实录/591486.mp3",
+    "sha256": "e68fd839e3d19ebe078735be21f3306b545f5f8acf26aa5747b9cdf87c87fecc",
+    "start": 2.988,
+    "end": 3.246,
+    "highpass": 213,
+    "lowpass": 4720,
+    "fadein": 0.006,
+    "fadeout": 0.041,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "draw": {
+  "duration": 0.166,
+  "peak": -17.35,
+  "ceiling": -13,
+  "lowpass": 2810,
+  "soften": false,
+  "rms15_limit": -25.5,
+  "sha256": "f4b994f250974a7395292b6a1c1340155a9eebdcf9af4da7fb5fb983b3451eeb",
+  "edits": [
+   {
+    "source": "实录/648387.mp3",
+    "sha256": "5e3c34f24cfac38e63c7ae3b52c4b641fc7fddfcc98f1c82de6b25bf52304e9f",
+    "start": 0.058,
+    "end": 0.224,
+    "highpass": 151,
+    "lowpass": 4210,
+    "fadein": 0.005,
+    "fadeout": 0.06,
+    "offset": 0,
+    "db": -5
+   },
+   {
+    "source": "实录/46625.mp3",
+    "sha256": "6c519d4e524b5ffb6c07abce90a413198a83023f5943d24c92a58d4da1b5de2e",
+    "start": 1.405,
+    "end": 1.547,
+    "highpass": 191,
+    "lowpass": 3660,
+    "fadein": 0.006,
+    "fadeout": 0.048,
+    "offset": 0,
+    "db": -1
+   }
+  ]
+ },
+ "edge": {
+  "duration": 0.138,
+  "peak": -18.82,
+  "ceiling": -14,
+  "lowpass": 2650,
+  "soften": false,
+  "rms15_limit": -26.3,
+  "sha256": "88334d66c3577caa321ade39e8851bb7a8af15a6878889db8ccdd1982d34317a",
+  "edits": [
+   {
+    "source": "实录/470189.mp3",
+    "sha256": "f50b2633c8adc8ccb376c94a03c0a70ed9a9fb047167f918604649ecb73eba2b",
+    "start": 0.066,
+    "end": 0.204,
+    "highpass": 136,
+    "lowpass": 3820,
+    "fadein": 0.006,
+    "fadeout": 0.052,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "fold0": {
+  "duration": 0.69,
+  "peak": -11.0,
+  "ceiling": -11,
+  "lowpass": 2990,
+  "soften": false,
+  "rms15_limit": -24.6,
+  "sha256": "d22150fea8f27085f3b0621bfd4c32021cc584fdc7bcb97805df02d1d0210ee1",
+  "edits": [
+   {
+    "source": "书页/book_flip.2.ogg",
+    "sha256": "4f4fa078fe4ed48f0f8ac8dd4039cefbba83baeb5a60272d68e9fa0fa925e0dc",
+    "start": 0.252,
+    "end": 0.942,
+    "highpass": 116,
+    "lowpass": 5110,
+    "fadein": 0.003,
+    "fadeout": 0.118,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "fold1": {
+  "duration": 0.758,
+  "peak": -13.49,
+  "ceiling": -11,
+  "lowpass": 2970,
+  "soften": false,
+  "rms15_limit": -24.8,
+  "sha256": "f26153b1d7109813bbbd200a530f845e0cde2d03e56c127a454aa8df9eca1214",
+  "edits": [
+   {
+    "source": "书页/book_flip.7.ogg",
+    "sha256": "3ab4a3d01f038f3d144fbd5869630612a76c611daea8890a3c57f3f21f4e2045",
+    "start": 0.039,
+    "end": 0.797,
+    "highpass": 116,
+    "lowpass": 4950,
+    "fadein": 0.003,
+    "fadeout": 0.095,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "fold2": {
+  "duration": 0.82,
+  "peak": -13.48,
+  "ceiling": -11.5,
+  "lowpass": 3010,
+  "soften": false,
+  "rms15_limit": -24.6,
+  "sha256": "b92750cfcce5659a225282bb13f2c99691587c98221ea3385a07ced335e24df9",
+  "edits": [
+   {
+    "source": "书页/book_flip.5.ogg",
+    "sha256": "3fd510b29e52ea6f47a87472707d1e159b09dfeada5ae9e25a3525071ecc2a6a",
+    "start": 0.035,
+    "end": 0.855,
+    "highpass": 131,
+    "lowpass": 4740,
+    "fadein": 0.003,
+    "fadeout": 0.092,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "open": {
+  "duration": 1.101,
+  "peak": -12.0,
+  "ceiling": -12,
+  "lowpass": 3080,
+  "soften": false,
+  "rms15_limit": -24.1,
+  "sha256": "773192902189e82136d705ea0540c531d179e209b0c13324103a71c1f36cb95d",
+  "edits": [
+   {
+    "source": "书页/book_flip.3.ogg",
+    "sha256": "ba66b947b6f53f557fa8db37413e66a2168c79ced10ca55a8abdfea134550817",
+    "start": 0.01,
+    "end": 0.854,
+    "highpass": 108,
+    "lowpass": 5350,
+    "fadein": 0.003,
+    "fadeout": 0.13,
+    "offset": 0,
+    "db": -2
+   },
+   {
+    "source": "书页/book_flip.9.ogg",
+    "sha256": "ef84248ff6fed254b7abcd82ad5d1dc21d21062f97698db5e6fd53e62b474d28",
+    "start": 0.078,
+    "end": 0.939,
+    "highpass": 148,
+    "lowpass": 5040,
+    "fadein": 0.003,
+    "fadeout": 0.133,
+    "offset": 0.24,
+    "db": 0
+   }
+  ]
+ },
+ "store": {
+  "duration": 0.309,
+  "peak": -13.4,
+  "ceiling": -13.4,
+  "lowpass": 2950,
+  "soften": false,
+  "rms15_limit": -25,
+  "sha256": "dc07c55d1d636828b812572227d333856dba5afe95ab55f450346686409b23ae",
+  "edits": [
+   {
+    "source": "书页/book_flip.1.ogg",
+    "sha256": "461bc5088f312ea4bca1b512c2cd9f3c5cbe9055df321d3c8a98aa061a045df9",
+    "start": 0.256,
+    "end": 0.565,
+    "highpass": 148,
+    "lowpass": 4650,
+    "fadein": 0.003,
+    "fadeout": 0.098,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "cash": {
+  "duration": 0.191,
+  "peak": -20.14,
+  "ceiling": -15.8,
+  "lowpass": 2320,
+  "soften": false,
+  "rms15_limit": -26.8,
+  "sha256": "2dd8d83cf4e2d930b6b756de67878a5a8edfd82a296821fbad4ba4de20ec27dd",
+  "edits": [
+   {
+    "source": "实录/46625.mp3",
+    "sha256": "6c519d4e524b5ffb6c07abce90a413198a83023f5943d24c92a58d4da1b5de2e",
+    "start": 1.411,
+    "end": 1.557,
+    "highpass": 202,
+    "lowpass": 3080,
+    "fadein": 0.005,
+    "fadeout": 0.044,
+    "offset": 0,
+    "db": 0
+   },
+   {
+    "source": "实录/coins.wav",
+    "sha256": "f3f8aaafefa1db77b69a584abd16355f2a04c5c3b24d6551f32a3e042370f958",
+    "start": 0.152,
+    "end": 0.293,
+    "highpass": 318,
+    "lowpass": 1920,
+    "fadein": 0.004,
+    "fadeout": 0.062,
+    "offset": 0.025,
+    "db": -3.5
+   },
+   {
+    "source": "演奏/viola.wav",
+    "sha256": "b90bbeee2427b90f8a9bd91e755d4b0265f6ef33d9dda8dacc696c72effc50cc",
+    "start": 0.002,
+    "end": 0.178,
+    "highpass": 83,
+    "lowpass": 1340,
+    "fadein": 0.008,
+    "fadeout": 0.092,
+    "offset": 0.015,
+    "db": -10
+   }
+  ]
+ },
+ "change": {
+  "duration": 0.131,
+  "peak": -21.34,
+  "ceiling": -16.2,
+  "lowpass": 2350,
+  "soften": false,
+  "rms15_limit": -28.4,
+  "sha256": "c812f0a6d2e9e14f08cc3d3e6a5bd5d426511007345886a6c1502259dcc70e64",
+  "edits": [
+   {
+    "source": "实录/coins.wav",
+    "sha256": "f3f8aaafefa1db77b69a584abd16355f2a04c5c3b24d6551f32a3e042370f958",
+    "start": 0.15,
+    "end": 0.281,
+    "highpass": 310,
+    "lowpass": 2180,
+    "fadein": 0.006,
+    "fadeout": 0.06,
+    "offset": 0,
+    "db": -5.6
+   },
+   {
+    "source": "实录/46625.mp3",
+    "sha256": "6c519d4e524b5ffb6c07abce90a413198a83023f5943d24c92a58d4da1b5de2e",
+    "start": 0.292,
+    "end": 0.41,
+    "highpass": 208,
+    "lowpass": 3200,
+    "fadein": 0.005,
+    "fadeout": 0.052,
+    "offset": 0.012,
+    "db": -3
+   }
+  ]
+ },
+ "attack": {
+  "duration": 0.239,
+  "peak": -16.16,
+  "ceiling": -13,
+  "lowpass": 2530,
+  "soften": false,
+  "rms15_limit": -23.8,
+  "sha256": "81b01f9d5d291bfcbc9639d94c0ea89ae8ce9ec8fea3876c17eae5a3cd4200dd",
+  "edits": [
+   {
+    "source": "演奏/swosh-07.flac",
+    "sha256": "2c33fea0dd6daed6e68e39d13be78d90455698650415d54a9af3fdfb3f1437b2",
+    "start": 0.003,
+    "end": 0.242,
+    "highpass": 127,
+    "lowpass": 2900,
+    "fadein": 0.008,
+    "fadeout": 0.061,
+    "offset": 0,
+    "db": 0
+   },
+   {
+    "source": "书页/book_flip.1.ogg",
+    "sha256": "461bc5088f312ea4bca1b512c2cd9f3c5cbe9055df321d3c8a98aa061a045df9",
+    "start": 0.282,
+    "end": 0.469,
+    "highpass": 165,
+    "lowpass": 2690,
+    "fadein": 0.003,
+    "fadeout": 0.082,
+    "offset": 0.018,
+    "db": -6.3
+   }
+  ]
+ },
+ "leaf": {
+  "duration": 0.455,
+  "peak": -21.2,
+  "ceiling": -14,
+  "lowpass": 2880,
+  "soften": false,
+  "rms15_limit": -26.5,
+  "sha256": "a1c49d766c2b8bcdc18b0e5c75a4ae1ea385e2d14d12ce8e5303fc6bc0c783d9",
+  "edits": [
+   {
+    "source": "演奏/G3.wav",
+    "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772",
+    "start": 0.058,
+    "end": 0.513,
+    "highpass": 83,
+    "lowpass": 2780,
+    "fadein": 0.009,
+    "fadeout": 0.2093,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "blossom": {
+  "duration": 0.532,
+  "peak": -20.91,
+  "ceiling": -14,
+  "lowpass": 2880,
+  "soften": false,
+  "rms15_limit": -26.1,
+  "sha256": "3c40cf9aece7fa77bc61944c04cf9d51e68236397001446d2f4d578f5a196c6b",
+  "edits": [
+   {
+    "source": "演奏/D4.wav",
+    "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7",
+    "start": 0.018,
+    "end": 0.55,
+    "highpass": 83,
+    "lowpass": 2780,
+    "fadein": 0.009,
+    "fadeout": 0.24472000000000002,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "bird": {
+  "duration": 0.566,
+  "peak": -20.6,
+  "ceiling": -14,
+  "lowpass": 2880,
+  "soften": false,
+  "rms15_limit": -25.3,
+  "sha256": "e5f5b1fe1725a5110c718edbe5f9a2f62db959aa82b7c249acad6ecc99e1c5b5",
+  "edits": [
+   {
+    "source": "演奏/A4.wav",
+    "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23",
+    "start": 0.012,
+    "end": 0.578,
+    "highpass": 83,
+    "lowpass": 2780,
+    "fadein": 0.009,
+    "fadeout": 0.26036,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "strings": {
+  "duration": 0.57,
+  "peak": -21.84,
+  "ceiling": -14,
+  "lowpass": 2880,
+  "soften": false,
+  "rms15_limit": -25.7,
+  "sha256": "4a6cf81be141471afa51dd4ec3e0b941459688b4d16894c2ff9a8af8357c2093",
+  "edits": [
+   {
+    "source": "演奏/F4.wav",
+    "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577",
+    "start": 0.01,
+    "end": 0.58,
+    "highpass": 83,
+    "lowpass": 2780,
+    "fadein": 0.009,
+    "fadeout": 0.2622,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "ink": {
+  "duration": 0.586,
+  "peak": -19.7,
+  "ceiling": -14,
+  "lowpass": 2880,
+  "soften": false,
+  "rms15_limit": -24.9,
+  "sha256": "85136499278a6815d8c7008d586245c91cd20611323d3dcefc4ea8677ab9f65e",
+  "edits": [
+   {
+    "source": "演奏/cell.wav",
+    "sha256": "3ef328e9c07e58797bb65831edef89b1fc946013a736826b6e380776c91b1f83",
+    "start": 0.003,
+    "end": 0.589,
+    "highpass": 83,
+    "lowpass": 2780,
+    "fadein": 0.009,
+    "fadeout": 0.26956,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "hero": {
+  "duration": 0.691,
+  "peak": -17.98,
+  "ceiling": -13.5,
+  "lowpass": 2880,
+  "soften": false,
+  "rms15_limit": -24,
+  "sha256": "aa33c23ea169dfcb43cd8cc4c2365dac8fae97d85d2daa0f74da903ef56c7dd8",
+  "edits": [
+   {
+    "source": "实录/24563.mp3",
+    "sha256": "5c5df1cf7c94c9427b7952c0b507c9843b9d96259c8a08bf74c1f75a934e06e1",
+    "start": 0,
+    "end": 0.691,
+    "highpass": 95,
+    "lowpass": 2940,
+    "fadein": 0.006,
+    "fadeout": 0.324,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "spirit": {
+  "duration": 0.621,
+  "peak": -18.6,
+  "ceiling": -13.9,
+  "lowpass": 2840,
+  "soften": false,
+  "rms15_limit": -24.9,
+  "sha256": "92160d8d1ade182e8d95f012e00be4d4d923fc7c8fc8b3b6a3b7e1faeff820c3",
+  "edits": [
+   {
+    "source": "实录/24573.mp3",
+    "sha256": "2734829c95d498b37a5cad9983527efa71a250674515e2a103b9d4c7700f7e03",
+    "start": 0,
+    "end": 0.621,
+    "highpass": 118,
+    "lowpass": 2840,
+    "fadein": 0.004,
+    "fadeout": 0.3,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "flame": {
+  "duration": 0.724,
+  "peak": -18.27,
+  "ceiling": -13,
+  "lowpass": 3850,
+  "soften": false,
+  "rms15_limit": -24.2,
+  "sha256": "336cf722c9d73627e4ac38c774861936cc2876833756acc5e2bfe5256596e354",
+  "edits": [
+   {
+    "source": "实录/244926.mp3",
+    "sha256": "f7c5e6618b15c4f07502d3ceb9ce52a9146401ce0f5b8acbf8c41c51e8030bfa",
+    "start": 0.191,
+    "end": 0.915,
+    "highpass": 150,
+    "lowpass": 4650,
+    "fadein": 0.006,
+    "fadeout": 0.35,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "thunder": {
+  "duration": 0.763,
+  "peak": -13.23,
+  "ceiling": -12.6,
+  "lowpass": 3680,
+  "soften": false,
+  "rms15_limit": -23.5,
+  "sha256": "eccd787f60fea36e63bae6191cbd71449f61f3abd436dbc71309b33d3fc85d55",
+  "edits": [
+   {
+    "source": "实录/505113.mp3",
+    "sha256": "1a0c4e1c05b5a87146ef06fb9cde0f66724c04bac267cf7a071dac8acd5e7a4f",
+    "start": 0.768,
+    "end": 1.531,
+    "highpass": 78,
+    "lowpass": 4680,
+    "fadein": 0.01,
+    "fadeout": 0.242,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "kiln": {
+  "duration": 0.522,
+  "peak": -15.4,
+  "ceiling": -13.3,
+  "lowpass": 3520,
+  "soften": false,
+  "rms15_limit": -23.9,
+  "sha256": "ca23d5c7365d494bbf7fdbe6d4f57ec989b0db23bdabb5a70028d5953682728f",
+  "edits": [
+   {
+    "source": "实录/539972.mp3",
+    "sha256": "8ab454690f0078aa8be4bfa13787e04f9b752d5007ae97367d07514fa5b2c7ca",
+    "start": 0,
+    "end": 0.522,
+    "highpass": 79,
+    "lowpass": 3980,
+    "fadein": 0.006,
+    "fadeout": 0.173,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "accord": {
+  "duration": 1.041,
+  "peak": -16.51,
+  "ceiling": -13.2,
+  "lowpass": 2910,
+  "soften": false,
+  "rms15_limit": -23.9,
+  "sha256": "1463ce35f6d2845d5590af8bf6ad0a26963ab04f63716679ba6ff3bbcbef6a37",
+  "edits": [
+   {
+    "source": "实录/161905.mp3",
+    "sha256": "e68460cceb09a41842b141f8305edc99e7771d4ad750756ded3e38c72a6204f3",
+    "start": 19.433,
+    "end": 20.474,
+    "highpass": 91,
+    "lowpass": 3200,
+    "fadein": 0.017,
+    "fadeout": 0.38,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "sword": {
+  "duration": 0.297,
+  "peak": -15.6,
+  "ceiling": -12.2,
+  "lowpass": 2690,
+  "soften": false,
+  "rms15_limit": -23.4,
+  "sha256": "f49b32db1b51f330528c35ebc2195400754e1e363c139d7c6be116f23c610172",
+  "edits": [
+   {
+    "source": "演奏/swosh-02.flac",
+    "sha256": "6148210eed26653d305eedc7f43e0f623864d434f0f4d8e3a540f623a823ff26",
+    "start": 0.003,
+    "end": 0.2,
+    "highpass": 127,
+    "lowpass": 2900,
+    "fadein": 0.008,
+    "fadeout": 0.061,
+    "offset": 0,
+    "db": 0
+   },
+   {
+    "source": "演奏/pillow-poof.mp3",
+    "sha256": "eb3eba6ff3c72c97caba84aaed4936c54d25e06d0ac5e94b1905f750bafba917",
+    "start": 0.193,
+    "end": 0.467,
+    "highpass": 128,
+    "lowpass": 2430,
+    "fadein": 0.009,
+    "fadeout": 0.086,
+    "offset": 0.023,
+    "db": -3
+   },
+   {
+    "source": "实录/648387.mp3",
+    "sha256": "5e3c34f24cfac38e63c7ae3b52c4b641fc7fddfcc98f1c82de6b25bf52304e9f",
+    "start": 0.069,
+    "end": 0.235,
+    "highpass": 184,
+    "lowpass": 3160,
+    "fadein": 0.003,
+    "fadeout": 0.069,
+    "offset": 0.045,
+    "db": -1.8
+   }
+  ]
+ },
+ "rectifier": {
+  "duration": 0.292,
+  "peak": -15.97,
+  "ceiling": -13.7,
+  "lowpass": 2600,
+  "soften": false,
+  "rms15_limit": -24.4,
+  "sha256": "28346ee9495cf968eb57367ea31ce2dfb18ebe5d9ae92cdc0e5b13d67381557b",
+  "edits": [
+   {
+    "source": "书页/book_flip.2.ogg",
+    "sha256": "4f4fa078fe4ed48f0f8ac8dd4039cefbba83baeb5a60272d68e9fa0fa925e0dc",
+    "start": 0.271,
+    "end": 0.563,
+    "highpass": 161,
+    "lowpass": 3390,
+    "fadein": 0.003,
+    "fadeout": 0.095,
+    "offset": 0,
+    "db": 0
+   },
+   {
+    "source": "演奏/swosh-07.flac",
+    "sha256": "2c33fea0dd6daed6e68e39d13be78d90455698650415d54a9af3fdfb3f1437b2",
+    "start": 0.003,
+    "end": 0.21,
+    "highpass": 127,
+    "lowpass": 2900,
+    "fadein": 0.008,
+    "fadeout": 0.061,
+    "offset": 0.06,
+    "db": -5
+   }
+  ]
+ },
+ "win": {
+  "duration": 1.51,
+  "peak": -13.56,
+  "ceiling": -11.6,
+  "lowpass": 3410,
+  "soften": false,
+  "rms15_limit": -21.7,
+  "sha256": "31b5dcb9e24b537101270476e143cbfc8a11eafe830303dfa4a25a8c5fd8d7a3",
+  "edits": [
+   {
+    "source": "演奏/zitherup.wav",
+    "sha256": "37ce26037b71c538f40022bef5a817825c51d60f2fa4b0738408ea7f96e653ff",
+    "start": 0.34,
+    "end": 1.85,
+    "highpass": 140,
+    "lowpass": 4700,
+    "fadein": 0.034,
+    "fadeout": 0.452,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ },
+ "lose": {
+  "duration": 1.51,
+  "peak": -15.19,
+  "ceiling": -12,
+  "lowpass": 3160,
+  "soften": false,
+  "rms15_limit": -22.7,
+  "sha256": "222fca60325ffb40c21b667df82c8b0235d729fdd5ce301441a0ff1020354998",
+  "edits": [
+   {
+    "source": "演奏/darkpluck.wav",
+    "sha256": "2a3398f54916fbc6a618cc90ad6cbe86abb4578ad52cd524d700ed39c2aaabe5",
+    "start": 0,
+    "end": 1.51,
+    "highpass": 82,
+    "lowpass": 4380,
+    "fadein": 0.005,
+    "fadeout": 0.74,
+    "offset": 0,
+    "db": 0
+   }
+  ]
+ }
+}

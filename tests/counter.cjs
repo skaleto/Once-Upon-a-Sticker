@@ -1,0 +1,98 @@
+// Test the actual scroll films and both sides of a dealt card at the game's own timeline positions.
+const assert=require('node:assert/strict'),{chromium}=require('playwright'),{open}=require('./play.cjs')
+const path=require('node:path')
+const stills=process.argv.includes('--stills')
+async function run(){
+ const b=await chromium.launch()
+ try{
+  const {ctx,p,act,field,wait,unlock,state,store,errors,drop}=await open(b,1600,900)
+  await act('book:0');await unlock()
+  assert.equal(await p.locator('#market .roller').count(),2,'two physical rollers frame the scroll')
+  const capture=async name=>{if(stills)await p.screenshot({path:path.resolve(__dirname,'../dist/stills/'+name+'.jpg'),quality:96})}
+  const stock='#shop-stock .card'
+  const start=async cmd=>p.evaluate(cmd=>{
+   document.querySelector('[data-do="'+cmd+'"]').click()
+   window.motion=document.getAnimations().filter(a=>a.id.startsWith('stall-'))
+   for(const a of motion){a.pause();a.currentTime=0}
+   return motion.map(a=>a.id)
+  },cmd)
+  const seek=async t=>p.evaluate(t=>{
+   for(const a of motion)a.currentTime=t
+   const boxes=[...document.querySelectorAll('#market .roller')].map(e=>e.getBoundingClientRect())
+   const sample=s=>{const el=document.querySelector('#shop-stock .card '+s);if(!el)return null
+    const c=getComputedStyle(el)
+    return {w:el.getBoundingClientRect().width,opacity:Number(c.opacity),transform:c.transform}
+   }
+   return {gap:boxes[1].left-boxes[0].right,back:sample('.card-back'),front:sample('.card-face'),lock:document.querySelector('#shop-stock .card').disabled}
+  },t)
+  const finish=async()=>{await p.evaluate(()=>{for(const a of motion)if(a.playState!=='idle'){a.play();a.finish()}});await wait(175)}
+  const animation=await start('shop')
+  assert.ok(animation.includes('stall-roll'))
+  const closed=await seek(0),partway=await seek(150)
+  assert.ok(closed.gap<4&&partway.gap>180&&partway.gap<1030,JSON.stringify({closed,partway}))
+  await capture('47-卷轴初开')
+  const back=await seek(331)
+  assert.ok(back.gap>1230&&back.back.opacity>.5&&back.front.opacity===0&&back.lock,JSON.stringify(back))
+  const initial=await state()
+  await p.mouse.click(236,352)
+  assert.deepEqual(await state(),initial)
+  assert.equal(await field('#dialog').isVisible(),false)
+  await capture('48-月下牌背')
+  const spine=await seek(411.5)
+  assert.ok(spine.back.w<12&&spine.front.w<12&&spine.lock,JSON.stringify(spine))
+  const fan=await seek(489)
+  assert.ok(fan.front.w>132&&fan.front.opacity>.9&&fan.back.opacity===0,JSON.stringify(fan))
+  await capture('49-依次翻面')
+  await finish()
+  assert.equal(await p.locator('.card-back,.card-sweep,.gilt-edge,.dealing').count(),0)
+  await p.mouse.move(1441,113);await wait(320)
+  assert.equal(await field(stock+' .family').textContent(),'')
+  assert.equal(await field(stock+' .card-limit').textContent(),'∞')
+  assert.equal(await field(stock+' .cost').textContent(),'1')
+  assert.equal(await field(stock+':nth-child(4) .cost').textContent(),'0')
+  for(const [kind,expected] of [['family','精灵'],['card-limit','可叠贴，同名不限张数'],['cost','占用 1 点容量']]){
+   await field(stock+' .'+kind).hover()
+   await field('#inspect').waitFor({state:'visible'})
+   assert.equal(await field('#inspect').textContent(),expected)
+   if(kind==='card-limit')await capture('50-双牌提示')
+   await p.mouse.move(1522,393);await wait(300)
+  }
+  await field(stock+':nth-child(2) .cost').click()
+  await field('.cardinfo').waitFor()
+  assert.match(await field('.card-notes').innerText(),/炼丹炉/)
+  await p.keyboard.press('Escape')
+  const roll=await start('roll')
+  assert.equal(roll.filter(id=>id==='stall-front').length,6)
+  assert.ok(!roll.includes('stall-roll'))
+  const amounts=await p.evaluate(()=>motion.filter(a=>a.id==='stall-front').map(a=>a.effect.getTiming().delay))
+  assert.deepEqual(amounts,[0,38,76,114,152,190])
+  const r=await seek(174)
+  assert.ok(r.gap>1350&&r.lock)
+  await finish()
+  assert.equal((await state()).gold,initial.gold-1)
+  await start('shutMarket')
+  const less=await seek(126)
+  assert.ok(less.gap>430&&less.gap<1050)
+  await finish()
+  await field('#market').waitFor({state:'hidden'})
+  await act('shop');await wait(150);await p.keyboard.press('Escape');await wait(81)
+  await act('shop');await store()
+  assert.equal(await field('#market').isVisible(),true)
+  assert.equal(await p.locator('#market .dealing').count(),0)
+  await p.keyboard.press('Escape');await store(false)
+  assert.deepEqual(errors,[])
+  await ctx.close()
+  const calm=await open(b)
+  await calm.p.emulateMedia({reducedMotion:'reduce'})
+  await calm.p.evaluate(()=>localStorage.removeItem('shiyi.album.1:options'))
+  await calm.p.reload();await calm.ready()
+  await calm.act('book:1');await calm.unlock();await calm.act('shop')
+  assert.equal(await calm.p.locator('.card-back').count(),0)
+  assert.equal(await calm.p.locator('#market .card:enabled').count(),6)
+  await calm.act('shutMarket')
+  assert.equal(await calm.field('#market').isVisible(),false)
+  assert.deepEqual(calm.errors,[]);await calm.ctx.close()
+  console.log('scroll / opening, reverse, stagger, hit timing, icons, restock, rewind, interruption and reduced motion')
+ }finally{await b.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

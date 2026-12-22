@@ -1,0 +1,21 @@
+{
+  "name": "once-upon-a-sticker",
+  "version": "0.9.0",
+  "private": true,
+  "description": "从前有张贴纸 · Once Upon a Sticker",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "icons": "node tools/icons.cjs",
+    "build": "npm run icons && node tools/build.cjs",
+    "test": "bash tests/check.sh",
+    "mac": "bash platforms/macos/build.sh",
+    "windows": "node platforms/windows/build.cjs",
+    "android": "bash platforms/android/build.sh",
+    "release": "python3 tools/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "resedit": "3.1.1",
+    "sharp": "0.35.5"
+  }
+}

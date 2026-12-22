@@ -1,0 +1,132 @@
+/* The roll uses one illustration. The cloth stays at final scale while the
+   two ends travel independently. A one-pixel overlap hides fractional seams. */
+#table .scroll-work{
+ position:absolute;inset:0;z-index:-1;pointer-events:none;
+ filter:drop-shadow(0 3px 1px #1514256e) drop-shadow(2px 12px 12px #0b102355) drop-shadow(0 20px 32px #10182d59)
+}
+.scroll-cloth,.roller{display:block;position:absolute;inset:0;background:var(--shopmat) center/100% 100% no-repeat}
+.scroll-cloth{clip-path:inset(0 2.05%)}
+.roller{width:2.2%;background-size:4545.45455% 100%}
+.roller.left{right:auto;background-position:left center}
+.roller.right{left:auto;background-position:right center}
+.roller:after,.roller:before{content:'';position:absolute;pointer-events:none}
+.roller:after{top:7.8%;bottom:8%;width:36px;background:linear-gradient(90deg,#0d112751,transparent);left:98%}
+.roller.right:after{left:auto;right:98%;transform:scaleX(-1)}
+.roller:before{inset:9% 10% 9% 32%;border-radius:30%;background:linear-gradient(90deg,transparent,#fcde9e41,transparent);opacity:0}
+.roller.right:before{inset-inline:10% 32%}
+#market.in-motion .roller:before{animation:spool-light .122s ease-in-out 4}
+@keyframes spool-light{0%{opacity:0;transform:translateX(-34%)}50%{opacity:1}100%{opacity:0;transform:translateX(43%)}}
+#market.retreat,#market.retreat *{pointer-events:none!important}
+
+/* The hit box never follows the lifted illustration. This also keeps the
+   local coordinates used by the cursor, the fan and drag recogniser stable. */
+:root[data-tone] body #stage .card,
+:root[data-tone] body #stage .card:is(:hover,:focus-visible):not(:disabled),
+:root[data-tone] body .card[data-from=sample]{
+ transform:none;box-shadow:none;background:none;transition:filter .16s ease
+}
+.card-face,.card-back{
+ position:absolute;inset:0;border-radius:inherit;isolation:isolate;transform-origin:50% 50%;
+ box-shadow:0 2px 1px #161a2db5,0 4px 6px #11162d59,2px 11px 18px #11162d5c;
+ background:var(--lining)
+}
+.card .card-face{
+ transform:rotate(var(--angle,0deg));
+ transition:transform .2s cubic-bezier(.2,.65,.25,1),box-shadow .24s ease
+}
+.card .card-face>*{position:absolute;pointer-events:none}
+#stage .card:not(:disabled):is(:hover,:focus-visible){z-index:8}
+body:not(.reduced) #stage .card:not(.dealing,:disabled):is(:hover,:focus-visible) .card-face{
+ transform:translateY(-7px) scale(1.027);
+ box-shadow:0 2px 4px #171725a6,1px 4px 8px #11122591,1px 17px 26px #12142a82
+}
+body:not(.reduced) #stage #shop-stock .card:not(.dealing,:disabled):is(:hover,:focus-visible) .card-face{
+ transform:perspective(1200px) translateY(-9px) rotateY(var(--turn)) scale(1.039)
+}
+#stage #hand .held-card:is(:hover,:focus-within){transform:rotate(var(--pitch))}
+#stage #hand .held-card .card .card-face{transform-origin:50% 88%;pointer-events:auto}
+body:not(.is-dragging) #stage #hand .held-card:is(:hover,:focus-within) .card .card-face{
+ transform:rotate(calc(-1 * var(--pitch))) translateY(calc(-156px - var(--sag))) scale(1.06)
+}
+#stage:has(#dialog:not([hidden])) #hand .held-card .card-face,
+body.is-dragging #stage #hand .held-card .card-face{pointer-events:none;transform:none!important}
+body.reduced #stage .card .card-face{transition:none}
+
+/* The face reads left to right: kind, copies allowed, capacity. */
+:root[data-tone] body .card :is(.family,.card-limit,.cost){
+ position:absolute;top:54.35%;bottom:auto;display:flex;align-items:center;justify-content:center;
+ height:7.95%;right:auto;gap:4px;letter-spacing:0;z-index:4;white-space:nowrap;
+ border:none;filter:drop-shadow(0 1px 1px #111a32a6)
+}
+:root[data-tone] body .card .family{left:6%;width:16%}
+:root[data-tone] body .card .card-limit{left:31.5%;width:31%}
+:root[data-tone] body .card .cost{left:70.3%;width:25.5%}
+:root[data-tone] body .card :is(.family,.card-limit,.cost) img{
+ display:block;width:auto;height:100%;aspect-ratio:1;object-fit:contain;filter:none
+}
+:root[data-tone] body .card .suit{height:105%}
+:root[data-tone] body .card .card-limit img{height:96%}
+:root[data-tone] body .card .cost img{height:89%}
+:root[data-tone] body .card :is(.card-limit,.cost) b{
+ font:700 calc(var(--font) * 1.19)/1 var(--num);color:#fff5dd;min-width:.64em
+}
+:root[data-tone] body .card .many b{font:600 calc(var(--font) * 1.51)/1 'Times New Roman',serif}
+:root[data-tone] body .card .free b{color:var(--metal)}
+.card .card-fibre:after{
+ display:block;top:55.7%;bottom:auto;left:26.5%;right:33%;height:5.55%;opacity:1;
+ --filament:linear-gradient(transparent,#ffdf9d77 42%,#fff2c790 62%,transparent);
+ background:var(--filament) left/1px 100% no-repeat,var(--filament) right/1px 100% no-repeat
+}
+#stage .card:not(.dealing) :is(.family,.card-limit,.cost){pointer-events:auto}
+#stage .card :is(.family,.card-limit,.cost)>*,#stage .landing .card *{pointer-events:none}
+:root[data-tone] body .card .rank-gems{
+ left:6%;right:6%;bottom:0;top:auto;height:9.25%;display:flex;align-items:center;
+ transform:none;gap:9px;letter-spacing:3px;padding-left:3px;font-size:calc(var(--font)*.99)
+}
+:root[data-tone] body .card .rank-gems:before,:root[data-tone] body .card .rank-gems:after{
+ content:'';display:block;height:1px;flex:1;background:linear-gradient(90deg,transparent,#ffde9c9c)
+}
+:root[data-tone] body .card .rank-gems:after{transform:scaleX(-1)}
+/* Both faces share the centre line. Only the inked side can reflect light. */
+#stage .card.dealing{pointer-events:auto;cursor:default}
+#stage .card.dealing:not(:disabled){cursor:pointer}
+#stage .card.dealing .card-face,#stage .card .card-back{
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:none
+}
+#stage .card.dealing .glaze{display:none}
+#stage .card .card-back{
+ background:var(--verso) center/100% 100% no-repeat;
+ box-shadow:inset 0 0 0 1px #e2c18468,0 3px 3px #0d182c59,1px 14px 18px #1019374a;
+ opacity:0;transform:rotateY(180deg)
+}
+.card .gilt-edge{
+ position:absolute;left:calc(50% - 1.25px);top:0;height:100%;width:2.5px;
+ border-radius:2px;background:linear-gradient(#ecd395,#fff8e1,#dfbe7d);opacity:0
+}
+.card .card-sweep{
+ position:absolute;inset:0;z-index:6;overflow:hidden;border-radius:inherit;
+ background:linear-gradient(110deg,transparent 32%,#ffe9aaa1 47%,#fffcec 51%,#ffe8b97a 54%,transparent 68%) 0 0/320% 100%;
+ opacity:0;mix-blend-mode:screen
+}
+.card .glaze{transition:opacity .18s ease}
+body.reduced #stage .card:is(:hover,:focus-visible) .pic{translate:none;rotate:none;scale:1}
+body.reduced #stage .card:hover .print-shine:before{animation:none}
+
+/* 贴纸铺的布签。留货占原来的一格，翻开详情即可换签。 */
+#table .market-top .free-turn{color:#ffdda1;font:21px var(--song);white-space:nowrap}
+#stage .card-notes .reserve-note{
+ float:right;position:relative;z-index:1;display:flex;align-items:center;gap:9px;
+ min-height:45px;padding:0 12px 0 6px;margin:-10px 18px 0 12px;
+ font:21px var(--song);color:#583a29;letter-spacing:1px;text-shadow:0 1px #fff4d4;
+ transition:transform .19s
+}
+#stage .card-notes .reserve-note:hover{transform:translateY(-2px)}
+#stage .card-notes .reserve-note i,#stage .card .pin-note{
+ width:33px;height:47px;z-index:7;display:grid;place-items:center;box-sizing:border-box;
+ padding:1px 0 8px 1px;font:22px var(--brush);color:#fff0cc;text-shadow:0 1px 1px #52250c;
+ background:linear-gradient(90deg,#632f2399,#d87e4966 16%,#9d492e55 80%,#5a2c2488),#994f36;
+ box-shadow:inset 0 0 0 2px #70362366,inset 0 0 0 3px #ffc98d99;
+ clip-path:polygon(0 0,100% 0,100% 99%,51% 80%,0 100%)
+}
+#stage .card-notes .reserve-note[aria-pressed=false] i{background-color:#42516b;background-image:linear-gradient(90deg,#242d52a3,#8185a346,#393c5d6b)}
+#stage #shop-stock .card .pin-note{position:absolute;left:42%;top:-2px;transform:rotate(-3deg)}

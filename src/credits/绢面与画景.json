@@ -1,0 +1,193 @@
+{
+  "art": {
+    "brocade": {
+      "output": "751d6bc012c822947ff81718d05d9d265806c8f7c857f06421bd65b4aedaec43"
+    },
+    "halofoil": {
+      "output": "39e5ece4a43e2de17625f8b1a66c7a9d5060eaf58306875add0522770f7b1a56"
+    },
+    "hanging": {
+      "output": "876949430dd513fe03f60ff025635af610aab49220c74bcdc0234e078b6492a3"
+    },
+    "jewel": {
+      "output": "a22c51348afab418c720a4ba60692552654df3b1d6f6528a66a9dce03507a3c7"
+    },
+    "lune": {
+      "output": "102de687112ce8ff7688a98f3ff390834fd766f4f30c90ff9b4ec1f7cfadc90b"
+    },
+    "pin-audio": {
+      "output": "9978f636d5e5cf4a7712e470059368fae472ab0a91173af4a325757548ca3377"
+    },
+    "pin-back": {
+      "output": "35812cf064e7a0baa47bfd99b1cd9a71333279593bd88b2c5f437fa0005d92e6"
+    },
+    "pin-brush": {
+      "output": "a5e0d3af8d36bba82bb0589848371d9be99d36c8da9db698a9f4d4335555b42f"
+    },
+    "pin-check": {
+      "output": "4bc8cc27769f0f286099eaa2ddaf5953dfbeba54adc76205b5f5857d7af7a3bd"
+    },
+    "pin-chest": {
+      "output": "498150ed01477e63297eccbcedd8a0acfbd214a1c0bac0b62695ef5b01dc2ae9"
+    },
+    "pin-close": {
+      "output": "1bcc85064e049b57afb1fe972385a517d18addbeb6e2d4c3b063823b45056265"
+    },
+    "pin-coin": {
+      "output": "64a5f0a5ca8aa43f6451cbc6fc391a003e175d38b07101b64ab4f5d7c7de3a74"
+    },
+    "pin-crown": {
+      "output": "8b6209c2628f83973f6b3c7c4f67c5fa55d402fa57b7b9b1afc4e43e1e809358"
+    },
+    "pin-deck": {
+      "output": "b9895e7d36c6c9b84e00f4fe4784ee271f6fd9b4cf243536cff8dd59ce2d6b37"
+    },
+    "pin-fast": {
+      "output": "00c97858a5d74f4315d2fa6e862355ccad3409169468f14c1e1f818f5cdbef4e"
+    },
+    "pin-feather": {
+      "output": "33af8f6bab4e56c89bf1be2b621e2a35751575fea3f11892c36001fa5d85a20a"
+    },
+    "pin-gate": {
+      "output": "15ee9c562ab51b522466e6cf70c227000f793f3c5735c407a4ea5987758ae4b5"
+    },
+    "pin-gear": {
+      "output": "92ca366a73203dfbcdf280e083b94ce6e23e8754ee80779dce4b39ad0fb545c6"
+    },
+    "pin-heart": {
+      "output": "83d4c753b36d84d6f00e828c146aa3fbdc6a8eed1f849ba271bd08f62699e1d3"
+    },
+    "pin-help": {
+      "output": "3a28e26237c503b6b96840a73c8eca6816b076463bfc4493c34552e6bb6298d5"
+    },
+    "pin-impact": {
+      "output": "344e12691a3110e1874dad5770681c69e6a81726e959c5cec74c878e80af441e"
+    },
+    "pin-library": {
+      "output": "e143937523fda2d02de1215bb4196921715e2f9235eebfa440a32bb02961f5de"
+    },
+    "pin-mana": {
+      "output": "ba31bf92b95b313202a7ae58aa73de2a895f1dc3f7914c25e913d31c280a2689"
+    },
+    "pin-map": {
+      "output": "d602abe247ce8bf3edb0cb2ea8ba4987ebae6487c69c9b221f065c0612edc8c1"
+    },
+    "pin-medal": {
+      "output": "a8fe8ded953b6a29310903a314917dc614e3d0280e5120985fb9cfb7b72dcb45"
+    },
+    "pin-muted": {
+      "output": "142bd617b0b9d54a0fabcdba689ddfdef4aef6f96854cf444e3bd5ec417770dd"
+    },
+    "pin-open-book": {
+      "output": "78ebf8b8a880f30c4550986bacd115d5fcc8e02305898a1015873ad6490c3880"
+    },
+    "pin-purse": {
+      "output": "91f77c486b726746ecb19f36ff6f6a98d7ba71cf68b14c09788295ecfee76d0d"
+    },
+    "pin-refresh": {
+      "output": "f39883528fb11e32a08d3b4ff51555532633ebf87a55925411250c7788ff3f94"
+    },
+    "pin-replay": {
+      "output": "ba8a545722633d875d5fff5b2500f8caebb7fcd3c9823128b00545781330336d"
+    },
+    "pin-report": {
+      "output": "bfd0c90ffd4d71fe250c1fd8629fddc0f66166b9c8a0e8c59912a56a30fb2ed0"
+    },
+    "pin-star": {
+      "output": "09c9b50db0f8823b23f0b684e6ea14cf9fba02f64422df9dbc8e9a4dab11bb23"
+    },
+    "pin-sword": {
+      "output": "d3af7a46517c3bd07967b350301fca3cbf2eac2e20ce7ad966e12360838a381a"
+    },
+    "pin-view": {
+      "output": "dbc83c26c563ee8b3c222053ef7f837140d0ae333f1f69b00174149eb7c71e30"
+    },
+    "ribbonlines": {
+      "output": "1f0ac06835ea13c74756cee35becd89f8f285c4e3dcd99fb6d52a2ad66708998"
+    },
+    "silk0": {
+      "output": "9a08fb107821e2af026e192bd9141f03ab207132f8ca0682a0bc02150a106674"
+    },
+    "silk1": {
+      "output": "6536ea23b8d1e6f91aa22d9730ee95d0d7dccbc285e3d209271268a90dd7e341"
+    },
+    "silk2": {
+      "output": "f28a0aa688b5c2bb5515e481c2fa05c99a1666c41edc5cf6979b4572a060c7b6"
+    },
+    "silk3": {
+      "output": "08d3963158c2c6016eb2299af10617e2b933067b90463ebbf8a3b5fea96a9e13"
+    },
+    "skyband": {
+      "output": "335ffffe78e3ff0d494b16d73858f0d78d62821a14043e82aa0d4880b4264544"
+    },
+    "stock1": {
+      "output": "68755b5cff98da3cd51feb17def4103569c8ea8cedf7934ab3b6055fe8247852"
+    },
+    "stock4": {
+      "output": "a4d4904e73b302c3746e61bef350b54dadded61b25065cc8f460e7b62a93f6de"
+    },
+    "stock5": {
+      "output": "f9e405e4c896f92d58d8555ce374fc9d1d3797338fb8e9293461d269b41620be"
+    },
+    "veilnight": {
+      "output": "9046724677136094f10a5d16cb89a6d0ba81d7d68ffa60063773c324831c22f2"
+    },
+    "verso": {
+      "output": "792d40aa10a9c46fd0c930d2a476feb063b4a854ce0a8d30a6b529fca64db97f"
+    },
+    "vista0": {
+      "output": "0866b1830b6f14173990a540c552bdb5935c2bb4eb15a307fa71f19f3528def4"
+    },
+    "vista1": {
+      "output": "964bda8dc7bac1891e5747583e54bc958f9658a57308aec95f1aa2cdc47102af"
+    },
+    "vista10": {
+      "output": "7ec27c82ea27c306bcf6c277fc863f2f3b09a1f8b27360a2a24e531908c39f9b"
+    },
+    "vista11": {
+      "output": "abb6c6129d8bfa0c63c5808ca7abf760ed52348051be2084ab3a8bf1e553fa4f"
+    },
+    "vista12": {
+      "output": "98469b1c404f31cc890c0ce311d0aa3a77c19326fccd020ca4fdbff385885743"
+    },
+    "vista13": {
+      "output": "6319028120cec8b707928a3205de15308993b85245cdf1b848eac6207987fdd9"
+    },
+    "vista14": {
+      "output": "e746fc3a8ed950f647b481d9d50f287c08c6000c67fde6e66c32ac1cb5774045"
+    },
+    "vista15": {
+      "output": "132f48a112a3297dbc7a6acbb397881c3e76b197170c2878b8002e031933f6de"
+    },
+    "vista16": {
+      "output": "7d480cdb6e13bb5a6edd02ac6050526ed2df8cb435388d1898d40fa42c15a73d"
+    },
+    "vista17": {
+      "output": "ac815a32c5eda116dc34e912a9035b83c3a1dc294590018feecc074dca7a984f"
+    },
+    "vista2": {
+      "output": "65d736c9ddc3403b4d1a4590ea8671a82f85745ab36a00ab30e07ccd36d67615"
+    },
+    "vista3": {
+      "output": "4cec51bd1304c6ab3b691d5a57aad22449059f3cc222c6a8b9812b9169edeb0b"
+    },
+    "vista4": {
+      "output": "c6ee022ab8a05fd371b9af34da28846d035b7aa98ddb53a66ef19da9c9ee9b3e"
+    },
+    "vista5": {
+      "output": "22fa04ff2ce546cb862b9b51c0f7d768d29767f3df71042d785e3c0c05ab42be"
+    },
+    "vista6": {
+      "output": "f1f8185044c393eedddb56846adbb782c2407f8f456a35123bec623cd28f9c57"
+    },
+    "vista7": {
+      "output": "994b716b462b0a152a2c3ded9862acde0c44e33b86010a23d142049a3f0e3909"
+    },
+    "vista8": {
+      "output": "5f06d4c14239ccde21d6ff60eadef9e06cd64e89638bfc44edf8d659f6b1ef26"
+    },
+    "vista9": {
+      "output": "5871e62a9e81416377cdd328099971d02421e705b4bcba987a007d365f2ab1b3"
+    }
+  }
+}

@@ -1,0 +1,204 @@
+/* 线装大册。展开的纸、折面和交互区共用 printing.js 的尺寸。 */
+#stage #story,#stage #lights{margin-top:-7px}
+#stage #opponent{margin-top:-4px}
+#stage #opponent .fiend{scale:.9}
+#stage #tools.playing{margin-top:-9px}
+#stage:has(.shopping) #tools{z-index:16;opacity:.775}
+#stage .index-type,#stage .guide-tabs button[aria-pressed="false"],#stage .proof-top{color:#3c4252}
+#stage #album .spread{
+ filter:drop-shadow(0 2px 1.7px #28192678) drop-shadow(3px 8px 5px #15234059) drop-shadow(6px 14px 16px #2c243238)
+}
+#stage #pageTools .pageTag{font-size:18.6px}
+#stage #pageTools .pageTag b{font-size:25px}
+#stage #pageTools .pageNumber{gap:7px}
+#stage #pageTools .pageNumber i{width:6px;height:6px;box-shadow:0 0 0 1px #f8ebd5bd}
+#stage #edges .first-note{left:calc(50% - 218px);top:121px}
+#stage #pageTools .pageArrow svg{width:28px;height:28px;color:#6e5339;stroke-width:2.1}
+#album.flipping ~ #pageTools .corner-tab{opacity:0}
+#stage .corner-tab:before,#stage .corner-tab:after{
+ bottom:0;right:0;transform:rotate(-1deg);transform-origin:bottom right
+}
+#stage .corner-tab:before{
+ background:linear-gradient(48deg,#684b2b00 25%,#57392479 58%,#7a5c2100 82%);
+ clip-path:polygon(14% 2%,100% 0,5% 99%,11% 65%);filter:drop-shadow(-3px -3px 2px #52311e4f)
+}
+#stage .corner-tab:after{
+ background:linear-gradient(135deg,#9674454d 5%,#e7d5bc63 32%,#fff7de 43%,#f8e8c8 53%,#ccae85 67%,#9265398f 75%),var(--note) center/cover;
+ clip-path:polygon(19% 20%,32% 21%,56% 19%,72% 15%,97% 9%,73% 34%,25% 79%,5% 95%,14% 67%,17% 47%);
+ filter:drop-shadow(-2px -3px 1px #4a250d69)
+}
+:root[data-tone] #stage #table #stats{left:1274px;top:119px;width:300px;height:577px;padding:65px 24px 35px}
+:root[data-tone] #stage #table #stats:before{inset:-22px -24px}
+#stage #stats .meter{margin-top:16px;margin-bottom:24px}
+#stage #stats .rule-text{height:98px}
+#stage #stats .folio-index{margin-top:18px}
+#stage #stats .leaf-link{height:60px}
+#stage #stats #attack{left:17px;bottom:57px}
+#stage #stats.live .meter{margin:13px 0 18px}
+#stage #stats.live .damageTitle{margin-top:24px}
+#stage #stats.live .line{margin:12px 0 19px}
+#stage #stats .actionsLive{bottom:50px}
+#stage #dock{height:179px;padding-bottom:12px}
+#stage #commands{bottom:50px}
+
+/* 一张近景横卷。蒙层和铺面分开，原来的书案始终留在下面。 */
+.shop-shade{
+ position:absolute;inset:0;z-index:15;background:rgba(18,27,47,.225);
+ pointer-events:none;opacity:0;transition:opacity .165s ease
+}
+.shopping .shop-shade{opacity:1;pointer-events:auto}
+#table .store-overlay,#table #market.store-overlay{
+ top:111px;left:77px;bottom:auto;right:auto;width:1446px;height:575px;
+ background:none;overflow:visible;transform-origin:49% 76%
+}
+
+#stage #table .market-top{inset:60px 86px auto;height:65px}
+#stage .market-top h2{font:46px/1 var(--brush);letter-spacing:9px;text-indent:9px;text-shadow:0 2px 2px #11172d66}
+#stage #table .store-overlay .market-top h2:before,#stage #table .store-overlay .market-top h2:after{
+ content:'';display:block;position:absolute;height:12px;width:121px;top:calc(50% - 5px);left:auto;right:calc(100% + 14px);
+ background:linear-gradient(90deg,#d8b47800,#f9d995);opacity:.88;
+ clip-path:polygon(0 55%,80% 44%,88% 46%,94% 10%,100% 50%,94% 92%,88% 55%,76% 63%,27% 60%)
+}
+#stage #table .store-overlay .market-top h2:after{left:calc(100% + 14px);right:auto;transform:scaleX(-1)}
+#table .market-top #stockmoney{gap:5px}
+#table .market-top #stockmoney img{width:42px;height:40px}
+#table .market-top #stockmoney b{font-size:35px}
+.shop-controls{display:flex;align-items:center;gap:29px}
+#table .market-top .redraw{height:54px;font-size:24px}
+#table .market-top .redraw .ico{width:37px;height:36px}
+#table .market-top .redraw b{font-size:27px}
+#table .market-top .redraw img:not(.ico){width:30px;height:30px}
+.shut-store{width:51px;height:52px;position:relative}
+.shut-store:before{content:'';left:-16px;height:28px;position:absolute;border-left:1px solid #fff0ca55}
+.shut-store img{height:32px;width:32px;object-fit:contain;transition:transform .21s}
+.shut-store:hover img{transform:rotate(12deg) scale(1.13)}
+#table .store-row{
+ top:134px;height:376px;left:50%;width:1484px;margin-left:-742px;
+ gap:16px;transform-origin:50% 0;transform:scale(.89)
+}
+#table .store-row .card{flex-shrink:0}
+#table .store-overlay .shop-hint{top:478px;font:19px/26px var(--song);color:#f8e4c0;letter-spacing:2px}
+
+#table .store-overlay .empty{flex:none;width:234px;height:376px;background:#09152b42;box-shadow:inset 0 4px 10px #0a112966,0 1px 1px #e2cf9829}
+#table .store-overlay .empty .stamp{opacity:.65}
+/* Keep dialog controls as three-dimensional printed paper and symbols. */
+#stage .sheet.cardinfo .ticket-actions{gap:22px;min-height:80px;justify-content:flex-start;padding-left:6px}
+.folio-verb{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+ min-width:205px;height:69px;gap:6px;padding:0 24px 3px 54px;white-space:nowrap;
+ font:29px var(--brush);letter-spacing:1px;line-height:1.1;
+ transition:transform .2s,filter .2s
+}
+.folio-verb:before{
+ content:'';position:absolute;z-index:-1;inset:0 -2px;box-sizing:border-box;
+ border:solid transparent;border-width:0 46px 0 33px;
+ border-image:var(--silk3) 0 230 0 152 fill stretch;
+ clip-path:inset(0 10px round 20px);
+ filter:drop-shadow(1px 1.5px 1px #452f1e66) drop-shadow(2px 5px 4px #41211b26)
+}
+#stage .folio-verb img{
+ position:absolute;left:-8px;bottom:8px;object-fit:contain;width:72px;height:66px;
+ transform:rotate(-11deg);filter:drop-shadow(0 2px 1px #43263252);transition:transform .28s
+}
+#stage .folio-verb.stash{color:#413d3b;text-shadow:0 1px 1px #fff8e9}
+#stage .folio-verb.stash:before{border-image-source:var(--silk0)}
+#stage .folio-verb.adhere{color:#fff3d9;text-shadow:0 1px 1px #0d182d99}
+#stage .folio-verb.adhere img{width:70px;height:70px;transform:rotate(8deg)}
+#stage .folio-verb:not(:disabled):hover{transform:translateY(-3px);filter:brightness(1.04)}
+#stage .folio-verb:not(:disabled):hover img{transform:rotate(-4deg) translateY(-5px) scale(1.09)}
+#stage .folio-verb:not(:disabled):active{transform:translateY(1px) scale(.965);transition-duration:.05s}
+#stage .folio-verb:disabled{opacity:.49;cursor:default}
+#stage .sheet .ticket-actions .penniless{min-width:195px}
+
+/* 留出一格真实的手牌位置，松手后归位。 */
+#stage #table #hand{color:var(--type)}
+#stage #table #hand .fan-base{pointer-events:none;top:5px;font-size:21px}
+#stage #table #hand .fan-blank{
+ margin:36px auto 0;padding:12px 0 0;gap:19px;font:21px var(--song);letter-spacing:1.5px;
+ color:var(--type);transition:opacity .17s,transform .17s
+}
+#stage #table #hand .fan-blank img{width:108px;height:92px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(1px 4px 2px #17213c5c)}
+#stage .fan-base b,#stage #hand.catching .fan-base span{display:none}
+#stage #hand.catching .fan-base b{display:block;font:25px var(--brush);letter-spacing:4px}
+#hand .landing{display:none;position:absolute;top:43px;left:calc(50% - 92px + var(--offset));z-index:10;pointer-events:none;transform:rotate(var(--pitch))}
+#hand.catching .landing{display:block}
+#hand.catching .landing .card{pointer-events:none;outline:2px solid #fff3d7;outline-offset:3px;opacity:1;filter:drop-shadow(0 0 8px #ffe9a78f)}
+#hand.catching .held-card{translate:var(--make-room,0px) 0}
+#hand.catching.fresh .held-card,#stage #table #hand.catching .fan-blank{opacity:0;transform:translateY(22px)}
+#stage #drag .ghost.tucking{opacity:.18;scale:.78}
+#drag .ghost{transition:scale .15s,opacity .14s}
+#stage #hand .held-card:is(:hover,:focus-within){transform:rotate(0) translateY(calc(-156px - var(--sag))) scale(1.06)}
+body.is-dragging #stage #hand .held-card:is(:hover,:focus-within){transform:rotate(var(--pitch))}
+#stage #hand :is(.fan-prev,.fan-next){top:79px}
+#stage .sheet .index-types{gap:7px}
+#stage .index-type{width:88px;height:134px;flex:none}
+#stage .index-type img{width:90px;height:92px}
+#stage .guide-tabs{gap:1px}
+#stage .guide-tabs button{font-size:19px;letter-spacing:0;min-width:0;padding:0}
+#stage .sample-grid:not(.overview){gap:3px 7px}
+#stage .sample-grid:not(.overview) .sample-btn{width:139px;height:139px}
+#stage .sample-grid.overview{gap:9px 1px}
+#stage .overview .sample-btn{width:115px;height:162px}
+#stage .overview .sample-btn img{height:109px;width:110px}
+#stage .overview .sample-btn b{padding-inline:4px}
+#stage .sheet.albumGuide>.round{right:76px;top:55px}
+#stage :is(.sheet.leafbook,.sheet.keepsheet){width:1370px;height:870px;padding:22px 50px 18px}
+#stage :is(.leafbook,.keepsheet)>h2{margin-bottom:5px;font-size:39px;line-height:1.08}
+#stage :is(.leafbook,.keepsheet) .archivePaper{margin:44px auto 44px}
+#stage :is(.leafbook,.keepsheet) .foot{margin:43px auto 0}
+#stage :is(.leafbook,.keepsheet) .foot .plaque{height:56px}
+body.reduced #stage :is(.shop-shade,.folio-verb,.landing,.held-card,.fan-blank,.ghost,.folio-verb img,.shut-store img){transition:none}
+
+
+/* 一幅小景铺开约半个跨页。横图保留画面的长宽比例。 */
+#stage .piece[data-type="10"]{height:var(--height);z-index:0}
+#stage .piece[data-type="10"] .ed-mark{right:16%;bottom:12%}
+#stage #drag .ghost.laid-below{visibility:hidden}
+.scene-surface,.seating{
+ position:absolute;left:calc(-1 * var(--edgeX));top:calc(-1 * var(--edgeY));
+ pointer-events:none;z-index:1
+}
+#album.flipping :is(.scene-surface,.seating){display:none}
+:root[data-tone] body .card[data-type="10"] .pname{writing-mode:horizontal-tb;letter-spacing:3px;top:4%;left:6%}
+:root[data-tone] body .card[data-type="10"] .pic{width:95%;height:32.3%;left:50%;top:17.1%}
+:root[data-tone] body .card[data-type="10"] .pic .ed-mark{right:1%;bottom:1%}
+
+#stage .sheet.cardinfo.wide-scene{width:1038px;min-height:670px;padding-block:38px 28px}
+.wide-scene .landscape-proof{height:205px;display:flex;align-items:center;justify-content:center;margin:11px 0 0}
+.landscape-proof img{width:415px;height:225px;object-fit:contain;filter:drop-shadow(0 2px .8px #4b2d1d70) drop-shadow(1px 5px 5px #542f211f);transform:rotate(-1.5deg)}
+#stage .wide-scene .card-notes h2{font-size:46px;margin-block:8px}
+#stage .wide-scene .card-notes p{margin-top:15px}
+#stage .wide-scene .ticket-actions{margin-top:17px}
+#stage .wide-scene .reading{margin-top:13px;padding-top:14px}
+#stage .scene-tip{color:#644027;margin-top:7px;font:18px var(--song)}
+#stage .folio-verb{min-width:218px;padding-left:65px}
+#stage .folio-verb img{left:-9px}
+#stage .wide-scene .folio-verb.adhere img{width:86px;left:-15px}
+#stage #proof[data-type="10"] .print-large{width:510px;height:279px;transform:rotate(-2.1deg)}
+#stage .overview .sample-btn{width:136px;height:131px}
+#stage .overview .sample-btn img{width:98px;height:98px}
+#stage .sample-btn[data-type="10"] img{width:136px}
+#stage .sample-btn[data-type="10"] .got{right:7px;bottom:51px}
+#stage .index-types{gap:5px}
+#stage .index-type{width:80px}
+#stage .index-type img{width:79px;height:87px}
+#stage .index-type:last-child img{width:101px}
+#stage #table .market-top .shut-store img{width:28px;height:28px;filter:sepia(.55) saturate(.63) brightness(1.04)}
+#stage #edges .first-note{
+ left:45px;top:7px;width:470px;line-height:1.35;transform:rotate(-1.2deg);padding-top:10px
+}
+#stage #edges .first-note b{font-size:35px}
+#stage #edges .first-note span{margin-top:11px;padding-top:9px}
+#stage #edges .first-note p{margin-top:7px}
+#stage #edges .first-note{pointer-events:none}
+
+
+/* A landscape title reads across the sky. Keep a pool of ink behind it. */
+:root[data-tone] .card[data-type="10"] .view:after{
+ content:'';position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:linear-gradient(180deg,#111932c9,#16243f8a 10%,#1a284520 18%,transparent 28%);
+}
+#stage #table .market-top .shut-store img{opacity:.86}
+#stage .sheet.cardinfo .ticket-actions .folio-verb{padding-left:70px}
+#stage .cardinfo.wide-scene .folio-verb.adhere img{left:-19px}
+#stage .cardinfo.wide-scene .folio-verb.adhere{padding-left:79px}
