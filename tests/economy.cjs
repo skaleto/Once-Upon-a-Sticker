@@ -1,5 +1,5 @@
 // 固定种子的桌面试玩。只看已经翻出的货、手牌、价格、纸性与场上图案。
-// 不调用 score、offer，不读种子挑牌，不按未揭晓的伤害决定收手或换纸。
+// 默认按卡面搭配，不读种子挑牌。enough 每次选牌前看预计伤害，能过关就收手。
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 const source=path.resolve(process.env.EDITION||path.join(__dirname,'..'),'src')
@@ -62,7 +62,7 @@ function paper(r){
  if(has(5)&&actors)return 5
  return m.repeat&&has(1)?1:0
 }
-function play(book,seed,build,kind='standard',hard=false){
+function play(book,seed,build,kind='standard',hard=false,trace=false){
  const plan=plans[book][build],r=R.start(book,seed,hard),rounds=[]
  const careful=kind==='planner',casual=kind==='casual',hunter=kind==='chase'
  const transfer=(from,p,to)=>assert.ok(R.transfer(r,from,p.uid,to),[from,p.id,to])
@@ -70,6 +70,7 @@ function play(book,seed,build,kind='standard',hard=false){
   assert.equal(r.phase,'shop')
   const target=wish(r,plan)
   const row={ch:r.ch+1,retry:r.hp!==R.maxhp(r),cash:r.gold,target,seen:false,afford:false,fit:false,got:false,rolls:0,fees:0,paid:0,buy:[],sold:0,credit:0,shops:[]}
+  if(trace)row.entry={book,ch:r.ch,board:r.board.slice(),bag:r.bag.slice(),gold:r.gold,page:r.page,limit:r.limit,open:r.open,hp:r.hp}
   const survey=()=>{
    const wants=r.shop.filter(p=>p&&target.includes(p.id)),can=wants.filter(p=>R.price(p)<=r.gold)
    row.seen||=!!wants.length;row.afford||=!!can.length
@@ -85,6 +86,7 @@ function play(book,seed,build,kind='standard',hard=false){
   }
   const moved=new Set()
   for(let k=0;k<24;k++){
+   if(kind==='enough'&&R.score(r,r.board,r.gold,paper(r)).damage>=r.hp)break
    const items=[],on=r.board,cur=R.weight(r)
    const dispensable=on.filter(v=>v.uid!==1&&!moved.has(v.uid)&&cur.units[v.uid]>0)
      .map(v=>({v,keep:like(r,v,on.filter(x=>x!==v),plan)})).sort((a,b)=>a.keep-b.keep)
@@ -131,6 +133,7 @@ function play(book,seed,build,kind='standard',hard=false){
   r.page=paper(r);assert.ok(R.opened(r).includes(r.page))
   Object.assign(row,{left:r.gold,free:R.weight(r).free,cap:R.weight(r).cap,page:r.page,hp:r.hp,board:r.board.map(v=>v.id)})
   assert.ok(R.settle(r))
+  if(trace){row.leaf=r.leaves.at(-1);row.options=r.awards.slice()}
   Object.assign(row,{damage:r.result.damage,beaten:r.result.win,extra:r.result.extra})
   rounds.push(row)
   if(['lost','victory'].includes(r.phase))break
@@ -139,6 +142,7 @@ function play(book,seed,build,kind='standard',hard=false){
    const best=r.awards.map((p,i)=>({i,p,v:like(r,p,r.board,plan)+(R.weight({...r,limit:r.limit+1},[...r.board,p]).ok?1:-2)})).sort((a,b)=>b.v-a.v)[0]
    if(best.v>=(casual?4:careful?7:6))choice=best.i
    row.award=r.awards[choice]?.id||'money'
+   if(trace)row.rewardUid=r.awards[choice]?.uid
   }
   assert.ok(R.advance(r,choice))
  }
@@ -171,13 +175,13 @@ function summary(batch){
   firstTryNoBuyPct:pct(shops.filter(t=>!t.buy.length).length,shops.length),
   offered,affordable,cards:Object.fromEntries(D.list.map(c=>[c.id,all.reduce((s,t)=>s+t.buy.filter(id=>id===c.id).length,0)]))}
 }
-function test(perBook=100,kind='standard',offset=0,hard=false){
- const games=D.books.flatMap((b,book)=>Array.from({length:perBook},(_,i)=>play(book,(regular+(offset+i)*1023)>>>0,(i+offset)%4,kind,hard)))
+function test(perBook=100,kind='standard',offset=0,hard=false,trace=false){
+ const games=D.books.flatMap((b,book)=>Array.from({length:perBook},(_,i)=>play(book,(regular+(offset+i)*1023)>>>0,(i+offset)%4,kind,hard,trace)))
  return {kind,perBook,offset,hard,all:summary(games),byBook:D.books.map((b,j)=>summary(games.filter(g=>g.book===j))),games}
 }
 if(require.main===module){
  const [n,kind='standard',num,out]=process.argv.slice(2)
- assert.ok(['standard','casual','planner','chase'].includes(kind))
+ assert.ok(['standard','casual','planner','chase','enough'].includes(kind))
  const result=test(+n||100,kind,+num||0,process.env.HARD==='1')
  if(out)fs.writeFileSync(out,JSON.stringify(result)+'\n')
  for(const [i,s] of [...result.byBook,result.all].entries()){
@@ -185,4 +189,4 @@ if(require.main===module){
   console.log('  商店',s.shops,'缺货',s.absent,'钱不够',s.broke,'容量不足',s.crowded,'能贴',s.ready,'追到',s.gotPct+'%','均买/刷/卖/剩钱中位',s.buys,s.rolls,s.sales,s.left)
  }
 }
-module.exports={play,test,summary,plans}
+module.exports={play,test,summary,plans,median}

@@ -51,7 +51,7 @@ npm run android
 
 请把签名目录中的 `release.p12` 和 `password` 私下备份。后续更新只运行 `npm run android`，继续使用原来的签名。使用不同签名生成的包无法直接覆盖安装。项目的发布密钥不在仓库里。
 
-安装包位于 `dist/android`。游戏页面从 APK 自带的资源读取，清单没有申请联网权限。
+安装包位于 `dist/android`。游戏页面和全部资源保存在 APK 里。清单只申请联网权限，用来检查并下载玩家同意的更新。断网时仍能进入游戏。
 
 ## 验证
 
@@ -65,6 +65,9 @@ npm test
 - `node tests/rules.cjs` 验证贴纸结算、容量、重叠和摆放顺序。
 - `node tests/forecast.cjs` 对比拖动预览、实际消费和战斗结算。
 - `node tests/economy.cjs 100 standard` 使用固定种子，每本书模拟 100 局。
+- `node tests/pace.cjs 300 0` 逐关比较四种打法。将最后一项换成 300，可换一批随机种子。
+- `node tests/reward-drop.cjs` 验证战后选牌、商店自动展开、往书页拖、左下角出售和撤回。
+- `node tests/updates.cjs` 用临时密钥在本地模拟更新。另有协议和打包测试，详见[发布游戏更新](updates.md)。
 - `node tests/recordings.cjs` 检查已打包录音的校验值、剪辑记录、播放事件和署名。
 
 如需更新字体子集，`tools/subset.py` 接受一个包含三份原始字体的目录。具体文件名见脚本。构建当前版本直接使用仓库内的 WOFF2 字体。

@@ -19,9 +19,18 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 
-/** One packaged page, a stable local storage origin, and no network permission. */
+/** The local game never navigates away. Only read-only requests for updates can leave the device. */
 public final class StickerActivity extends Activity {
     private static final String PAGE = "https://appassets.androidplatform.net/index.html";
+    private static final String API = "https://api.github.com/repositories/1506535264/";
+    private static boolean isUpdate(String url) {
+        if (url.startsWith(API)) {
+            String path = url.substring(API.length());
+            return "contents/stable.json?ref=updates".equals(path) || path.matches("git/blobs/[0-9a-f]{40}");
+        }
+        return url.matches("https://raw\\.githubusercontent\\.com/[a-zA-Z0-9-]{1,39}/Once-Upon-a-Sticker/updates/"
+                + "(stable|parts/(book|fonts|sounds|music[0-3]|art[0-7]))\\.json");
+    }
     private WebView game;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -68,6 +77,8 @@ public final class StickerActivity extends Activity {
                 }
                 String scheme = request.getUrl().getScheme();
                 if ("data".equals(scheme) || "blob".equals(scheme)) return null;
+                if (!request.isForMainFrame() && "GET".equals(request.getMethod())
+                        && isUpdate(request.getUrl().toString())) return null;
                 return textError("Offline");
             }
         });

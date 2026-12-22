@@ -405,7 +405,7 @@ em,i{font-style:normal}small{font-size:18px}svg{display:block;flex-shrink:0}
 .proof-top i,.sample-stats i{width:5px;height:5px;transform:rotate(45deg);background:#99816b}
 .proof-top .quality{font-size:19px;padding:3px 12px}
 .proof-mid{height:324px;width:402px;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center}
-.proof-mid:before{content:"";position:absolute;inset:-5px -54px;z-index:-1;background:var(--scene) center/cover;opacity:.32;mask-image:radial-gradient(ellipse 49% 49%,black 29%,#0009 62%,transparent 100%)}
+.proof-mid:before{content:"";position:absolute;inset:-5px -54px;z-index:-1;background:var(--scene) center/cover;opacity:.32;--ink-mask:radial-gradient(ellipse 49% 49%,black 29%,#0009 62%,transparent 100%);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)}
 .print-large{position:relative;width:306px;height:306px;transform:rotate(-4deg);filter:drop-shadow(1px 3px 1px #554b4340) drop-shadow(3px 9px 6px #41322c36)}
 .print-large .print-shine:before{animation:foil-slide .94s .1s ease both}
 .card-print{pointer-events:none;transform:scale(1.34) rotate(2.8deg)}
@@ -438,7 +438,7 @@ em,i{font-style:normal}small{font-size:18px}svg{display:block;flex-shrink:0}
 .burst-piece img{width:100%;height:100%}
 .burst-piece.off{filter:grayscale(.9)}
 .blink{position:absolute;background:radial-gradient(circle,#fff9c8 0%,var(--flare) 13%,transparent 64%);transform:translate(-50%,-50%);mix-blend-mode:screen}
-.blink:after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 21deg,transparent 0deg 18deg,var(--flare) 19deg 21deg,transparent 22deg 24deg);mask-image:radial-gradient(closest-side,#0000 33%,#000b 55%,#0000 100%)}
+.blink:after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 21deg,transparent 0deg 18deg,var(--flare) 19deg 21deg,transparent 22deg 24deg);--ink-mask:radial-gradient(closest-side,#0000 33%,#000b 55%,#0000 100%);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)}
 .flytext{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff9e9;white-space:nowrap;font-size:26px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;filter:drop-shadow(0 4px 3px #3f3c482b)}
 .flytext span{background:linear-gradient(90deg,transparent,#414e64ed 12% 88%,transparent);font:23px var(--song);letter-spacing:1px;padding:6px 33px}
 .flytext b{font:900 65px/1 Georgia,serif;color:#fff4cb;letter-spacing:1px;paint-order:stroke fill;-webkit-text-stroke:6px #956343;text-shadow:0 3px 1px #78513e}

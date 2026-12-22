@@ -18,6 +18,7 @@ final class BookApp: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKSc
         cfg.websiteDataStore = .nonPersistent()
         let target = CGSize(width: 1280, height: 720)
         #else
+        cfg.applicationNameForUserAgent = "StickerMac/1"
         let available = NSScreen.main?.visibleFrame.size ?? CGSize(width: 1440, height: 900)
         let w = min(1600, floor(min(available.width * 0.96, (available.height - 50) * 16 / 9)))
         let target = CGSize(width: w, height: floor(w * 9 / 16))

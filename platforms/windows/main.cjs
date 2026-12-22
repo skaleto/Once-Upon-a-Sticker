@@ -5,6 +5,13 @@ const path=require('node:path')
 const {pathToFileURL}=require('node:url')
 const file=path.join(__dirname,'index.html')
 const entry=pathToFileURL(file).href
+const api='https://api.github.com/repositories/1506535264/'
+function updateRequest(details){
+ if(!main||details.webContentsId!==main.webContents.id||details.method!=='GET'||details.resourceType!=='xhr')return false
+ const url=details.url
+ if(url.startsWith(api))return url===api+'contents/stable.json?ref=updates'||/^git\/blobs\/[0-9a-f]{40}$/.test(url.slice(api.length))
+ return /^https:\/\/raw\.githubusercontent\.com\/[a-zA-Z0-9-]{1,39}\/Once-Upon-a-Sticker\/updates\/(stable|parts\/(book|fonts|sounds|music[0-3]|art[0-7]))\.json$/.test(url)
+}
 let main
 app.enableSandbox()
 app.commandLine.appendSwitch('disable-background-networking')
@@ -23,6 +30,7 @@ function openGame(){
   }
  })
  const page=main.webContents
+ page.setUserAgent(page.getUserAgent()+' StickerWindows/1')
  page.setWindowOpenHandler(()=>({action:'deny'}))
  page.on('will-navigate',(event,url)=>{if(url!==entry)event.preventDefault()})
  page.on('will-attach-webview',event=>event.preventDefault())
@@ -52,7 +60,7 @@ if(!app.requestSingleInstanceLock()){
   partition.setPermissionCheckHandler(()=>false)
   partition.on('will-download',event=>event.preventDefault())
   partition.webRequest.onBeforeRequest({urls:['http://*/*','https://*/*','ws://*/*','wss://*/*']},
-    (_details,callback)=>callback({cancel:true}))
+    (details,callback)=>callback({cancel:!updateRequest(details)}))
   openGame()
  })
 }

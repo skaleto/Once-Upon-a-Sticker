@@ -57,9 +57,8 @@ function liftNow(){
  h.lifted=true
  if(h.from!=='board')h.currentDamage=Q.score(run).damage
  sound.play('peel')
- if(h.from==='shop'||h.carry)setStore(false,false)
- h.sellInShop=shopOpen&&h.from==='bag'
- if(h.sellInShop)h.tray=box($('#market'))
+ // 商店自动展开时，拖手牌也要露出书页。单击看详情不会走到这里。
+ if(shopOpen)setStore(false,false)
  document.body.classList.add('is-dragging')
  document.body.classList.toggle('can-sell',h.from!=='shop')
  const root=$('#drag')
@@ -67,19 +66,21 @@ function liftNow(){
  root.firstElementChild.setAttribute('tabindex','-1')
  h.el.classList.add(h.from==='board'?'source':'grabbed')
  if(h.from==='board')pressPage(p.uid)
- if(h.from!=='shop')$('.sell-target b').textContent='出售　+'+Q.sale(p)
+ if(h.from!=='shop'){
+  const target=$('.sell-target')
+  target.querySelector('b').textContent='出售　+'+Q.sale(p)
+  h.saleBox=box(target)
+ }
  moveGhost(h.cur)
  const node=root.querySelector('.stick')
  anim(node,[{transform:'perspective(580px) translateY(0) rotateX(1deg) rotateZ(0deg)',scale:.98},
   {transform:'perspective(580px) translateY(-5px) rotateX(-22deg) rotateZ(3deg)',scale:1.04,offset:.47},
   {transform:'perspective(580px) translateY(-7px) rotateX(-7deg) rotateZ(0deg)',scale:1}],164,{fill:'forwards'})
 }
-// 同一判断供预览和落下使用。左下钱袋和打开的铺面只响应各自的命中区。
-function saleZone(h,v){
- if(h.from==='shop')return ''
- if(v.x>=8&&v.x<=290&&v.y>=702&&v.y<901)return 'dock'
- if(h.sellInShop&&v.x>=h.tray.x+12&&v.x<=h.tray.x+h.tray.w-12&&v.y>=h.tray.y+.08*h.tray.h&&v.y<=h.tray.y+.917*h.tray.h)return 'market'
- return ''
+// 预览和松手都只认左下角的出售牌，按指针位置判断。未购买的卡没有出售区。
+function overSaleTarget(h,v){
+ const b=h.saleBox
+ return !!b&&v.x>=b.x&&v.x<=b.x+b.w&&v.y>=b.y&&v.y<=b.y+b.h
 }
 function moveGhost(v){
  const h=held
@@ -90,19 +91,17 @@ function moveGhost(v){
  const ghost=$('#drag .ghost'),label=$('#drag .dragmsg')
  ghost.style.left=x+'px';ghost.style.top=y+'px'
  ghost.style.setProperty('--rot',h.pose.r+'deg');ghost.style.setProperty('--size',h.pose.s)
- const sale=saleZone(h,v),inPage=onPaper({x,y})&&!shopOpen,inHand=onHand(v),bad=!h.test.ok&&inPage&&!sale
+ const sale=overSaleTarget(h,v),inPage=onPaper({x,y})&&!shopOpen,inHand=onHand(v),bad=!h.test.ok&&inPage&&!sale
  ghost.classList.toggle('blocked',bad);label.classList.toggle('bad',bad)
  previewHand(h,inHand)
  tryOnPage(h,inPage&&!inHand&&!sale&&!bad)
  label.hidden=inHand&&h.from!=='bag'
  ghost.classList.toggle('tucking',inHand&&h.from!=='bag')
- const atDock=sale==='dock'
- $('#dock').classList.toggle('catching',atDock)
- $('#market').classList.toggle('selling',sale==='market')
- label.classList.toggle('sale-tag',!!sale)
- ghost.classList.toggle('over-purse',atDock)
+ $('#dock').classList.toggle('catching',sale)
+ label.classList.toggle('sale-tag',sale)
+ ghost.classList.toggle('over-purse',sale)
  // 大幅场景和人物都缩到价签上方。原来的落点、角度和大小只在正常贴放时写回。
- if(atDock){
+ if(sale){
   ghost.style.left=(152+(v.x-152)*.24)+'px';ghost.style.top=(748+(v.y-800)*.13)+'px'
   ghost.style.setProperty('--size',Math.min(h.pose.s,98/artSize(C[h.p.id])))
  }
@@ -116,10 +115,10 @@ function moveGhost(v){
   }else if(h.scene)h.scene.cv.hidden=true
  }
  const action=sale?'松手出售　+'+Q.sale(h.p)+' 铜钱':inHand?(h.from==='shop'?'买入手牌':'放回手牌'):bad?h.test.error:
-   inPage?(h.from==='board'?'松手贴回':h.from==='shop'?'买下并贴好':'松手贴下'):h.sellInShop?'拖到商店出售':'移到书页上'
+   inPage?(h.from==='board'?'松手贴回':h.from==='shop'?'买下并贴好':'松手贴下'):'移到书页上'
  const orientation=h.touch?'双指旋转或缩放':'滚轮或 Q / E 旋转'
- label.textContent=action+(bad||sale||h.sellInShop?'':'　·　'+orientation+(h.pose.r?' '+h.pose.r+'°':'')+(h.touch?'':'　＋ / − 缩放'))
- if(atDock){label.style.left='153px';label.style.top='809px';return}
+ label.textContent=action+(bad||sale?'':'　·　'+orientation+(h.pose.r?' '+h.pose.r+'°':'')+(h.touch?'':'　＋ / − 缩放'))
+ if(sale){label.style.left='153px';label.style.top='809px';return}
  label.style.left=clip(x,label.offsetWidth/2+22,1578-label.offsetWidth/2)+'px'
  label.style.top=clip(y+artHeight(C[h.p.id])*h.pose.s/2+9,22,837)+'px'
 }
@@ -130,7 +129,7 @@ function unhold(){
  h.scene?.cv.remove()
  h.el.classList.remove('source','grabbed')
  $('#drag').innerHTML='';document.body.classList.remove('is-dragging','can-sell')
- previewHand(h,false);$('#hand').classList.remove('fresh');$('#dock').classList.remove('catching');$('#market').classList.remove('selling')
+ previewHand(h,false);$('#hand').classList.remove('fresh');$('#dock').classList.remove('catching')
  hideTip()
  return h
 }
@@ -148,8 +147,10 @@ function abort(){
 function land(v){
  const h=unhold()
  if(!h)return
- if(saleZone(h,v)){removePiece(h.p.uid,'sold',h.from);return}
+ const sale=overSaleTarget(h,v)
  const xy={x:v.x-h.off.x,y:v.y-h.off.y},handDrop=onHand(v),paper=onPaper(xy)&&!shopOpen
+ if(h.from==='bag'&&h.wasOpen&&(sale||handDrop))setStore(true,false)
+ if(sale){removePiece(h.p.uid,'sold',h.from);return}
  if(!paper&&!handDrop){returnLift(h);return}
  if(handDrop&&h.from==='board'){removePiece(h.p.uid,'bag');return}
  if(handDrop&&h.from==='bag'){

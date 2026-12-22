@@ -104,7 +104,8 @@ def main():
     subprocess.run([bt / "apksigner", "verify", android], check=True)
     details = subprocess.check_output([bt / "aapt2", "dump", "badging", android], text=True)
     require(f"versionName='{VERSION}'" in details, "APK version mismatch")
-    require("uses-permission:" not in details, "Unexpected Android permission")
+    require(re.findall(r"uses-permission: name='([^']+)'", details) == ["android.permission.INTERNET"],
+            "The APK should ask only for network access to read game updates")
     require("application-label:'从前有张贴纸'" in details, "Missing Android app name")
     require("application-label-en:'Once Upon a Sticker'" in details, "Missing Android English app name")
     print("All four game payloads match", digest, flush=True)

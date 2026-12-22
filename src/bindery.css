@@ -109,7 +109,6 @@ button.leaf-link:hover{color:#843e29;transform:translateX(3px)}
 .shop-hint{position:absolute;width:100%;top:619px;letter-spacing:1px;text-align:center;color:#fff1d9;font:21px var(--song);text-shadow:0 1px 3px #27282f88}
 
 
-.store-overlay.selling .shop-hint{opacity:0}
 
 /* 手牌、奖励、详情与商店共用正面。比例和文字大小随可用空间变化。 */
 :root[data-tone] body .card{--font:19px;--face-sz:177px;--art-y:43px;--item-w:234px;--item-h:405px;
@@ -271,7 +270,7 @@ html,body,#stage{overflow:clip}
 }
 .sheet:not(.albumGuide):after{content:'';position:absolute;inset:6px 8px;z-index:-1;pointer-events:none;
  background:var(--land-2) left 97% / 65% auto no-repeat,var(--land-1) right top / 61% auto no-repeat;opacity:.44;mix-blend-mode:multiply;
- mask-image:radial-gradient(ellipse 35% 41% at 3% 96%,#000,transparent 96%),radial-gradient(ellipse 28% 49% at 100% 0,#000,transparent 97%)}
+ --ink-mask:radial-gradient(ellipse 35% 41% at 3% 96%,#000,transparent 96%),radial-gradient(ellipse 28% 49% at 100% 0,#000,transparent 97%);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)}
 /* Keep the close tab under the fingertip, even early in the entrance. */
 .sheet:not(.albumGuide):has(>.round[data-do=close]){
  transform-origin:calc(100% - 50px) 33px;animation-name:pinned-paper}
@@ -285,7 +284,7 @@ html,body,#stage{overflow:clip}
 .sheet .plaque:not(.pale):before{content:'';position:absolute;inset:4px 6px;border-radius:6px 2px 6px 3px;border:1px solid #ffeac750}
 .sheet.cardinfo{width:972px;min-height:486px;padding:54px 63px 49px 51px;gap:54px}
 .sheet.cardinfo:before{left:115px;transform:rotate(.55deg);background:linear-gradient(112deg,#ecd7b5c9 23%,#f6e7c99e 62%,#f7e4bf6c),var(--note) 50%/cover}
-.sheet.cardinfo:after{left:126px;inset-block:12px 6px;background:var(--scene) right top / 69% auto no-repeat;opacity:.76;mask-image:radial-gradient(ellipse 55% 69% at 100% 0,#000,transparent 92%)}
+.sheet.cardinfo:after{left:126px;inset-block:12px 6px;background:var(--scene) right top / 69% auto no-repeat;opacity:.76;--ink-mask:radial-gradient(ellipse 55% 69% at 100% 0,#000,transparent 92%);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)}
 .sheet.cardinfo .full-card{transform:rotate(-5.25deg) scale(1.32);animation:card-dealt .36s cubic-bezier(.24,.78,.15,1.02)}
 @keyframes card-dealt{from{translate:53px 10px;rotate:7deg;scale:.93}to{translate:0 0;rotate:0deg;scale:1}}
 .card-notes{padding-left:15px}

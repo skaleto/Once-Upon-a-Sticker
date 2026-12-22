@@ -1,0 +1,20 @@
+#stage .prefs .howto{display:flex;align-items:center;justify-content:center;gap:25px;margin:10px 0 0}
+#stage .prefs .howto .smalllink{color:#34455e;font:21px var(--song);min-height:44px;gap:7px}
+#stage .prefs .howto .smalllink:hover,#stage .edition-settings button:hover{color:#8b562d}
+.prefs .howto .ico{width:28px;height:28px}
+.prefs .howto span{border-left:1px solid #48526944;padding-left:25px}
+#stage #library .updates-entry{position:absolute;top:39px;left:32px;height:60px;min-width:210px;padding:0 36px;gap:8px;font:25px var(--brush)}
+#stage #library .updates-entry .ico{width:34px;height:34px;transform:rotate(-10deg)}
+#stage .sheet.updates{width:788px;padding:44px 72px 39px}
+.edition-line{display:flex;align-items:center;justify-content:center;gap:20px;text-align:left;margin:25px 0 20px}
+.edition-line img{width:93px;height:93px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(2px 3px 1px #36384736)}
+.edition-line small{font:21px var(--song);color:var(--pencil)}
+.edition-line h3{font:31px/1.42 var(--song);color:#35465e}
+.edition-notes{font:22px/1.58 var(--body);color:#414b5c;white-space:pre-line;overflow-wrap:anywhere;max-height:247px;overflow:auto}
+.edition-progress{display:flex;align-items:center;justify-content:center;gap:16px;font:21px var(--num);margin-top:16px}
+.edition-progress progress{width:350px;height:14px;accent-color:#4e607a}
+#stage .updates .foot button{width:auto;min-width:268px;padding-inline:54px;letter-spacing:1px}
+.edition-settings{display:flex;justify-content:space-between;align-items:center;gap:13px;border-top:1px solid #48526938;margin:26px 8px 0;padding-top:16px;font:18px var(--body);color:var(--pencil)}
+.edition-settings button{display:flex;align-items:center;gap:12px;font:22px var(--song);color:#34455e;min-height:48px}
+.edition-settings i{display:grid;place-items:center;width:30px;height:30px;box-shadow:inset 0 0 0 2px #58627a99;background:#fff6e68c;border-radius:7px 5px 6px 3px;transform:rotate(-3deg)}
+.edition-settings i .ico{width:36px;height:36px;margin:-6px -3px 0 0}

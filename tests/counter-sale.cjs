@@ -23,7 +23,7 @@ async function main(){
      label:label?.innerText,image:g.backgroundImage,color:g.backgroundColor,priceVisible:b&&b.bottom<innerHeight&&b.left>0,
      covered:b&&v&&v.bottom>=b.top,veil:!!q('.sellVeil:not([hidden])')}
    })
-   assert.equal(st.dock,zone==='dock');assert.equal(st.shop,zone==='market')
+   assert.equal(st.dock,zone==='dock');assert.equal(st.shop,false)
    assert.equal(st.image,'none');assert.equal(st.color,'rgba(0, 0, 0, 0)')
    if(zone){
     assert.match(st.label,/松手出售.*\+\d+ 铜钱/);assert.ok(st.priceVisible);assert.ok(!st.veil)
@@ -47,15 +47,26 @@ async function main(){
   await store();await drop('.store-row .card:nth-child(3)',730,844)
   const before=await state(),scene=before.bag[0];assert.equal(scene.id,'orchard')
   const hand='#hand [data-card="'+scene.uid+'"]'
-  for(const [openShop,zone] of [[false,'dock'],[true,'dock'],[true,'market']]){
+  for(const openShop of [false,true]){
    await store(openShop);await wait(430)
    await take(hand);await move(147,802);await onSale('dock')
-   if(zone==='market'){await move(630,326);await onSale('market');await capture('02-手牌拖回店铺')}
    await m.up();await clear()
    const after=await state()
    assert.equal(after.gold,before.gold+R.sale(scene));assert.equal(after.bag.length,0)
+   assert.equal(await field('#market').isVisible(),openShop)
    await act('undo');assert.deepEqual(await state(),before)
   }
+  // 路过钱袋不会卖出，移到原商店的位置，卷轴让开，显示贴放预览。
+  await store();await take(hand);await move(147,802);await onSale('dock')
+  await move(148,710);await onSale('')
+  await move(630,326);await onSale('')
+  assert.equal(await field('#market').isVisible(),false)
+  assert.ok(await field('.scene-surface').isVisible())
+  assert.doesNotMatch(await field('.dragmsg').innerText(),/出售/)
+  await capture('02-从手牌直接试贴场景')
+  await p.keyboard.press('Escape');await m.up();await clear()
+  assert.ok(await field('#market').isVisible())
+  assert.deepEqual(await state(),before)
   await store();await take('.store-row .card:nth-child(1)');await move(131,821);await onSale('')
   await m.up();await clear();assert.deepEqual(await state(),before,'未买的货不能直接卖出')
   await store()

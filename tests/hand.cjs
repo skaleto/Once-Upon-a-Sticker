@@ -47,9 +47,17 @@ async function main(){
   await act('shelf:-1')
   await store()
   await drop(card(1),585,393)
-  assert.equal((await state()).bag.length,9)
+  const placed=await state()
+  assert.equal(placed.bag.length,9)
+  assert.equal(placed.gold,r.gold)
+  assert.equal(placed.board.at(-1).uid,copies[1].uid)
   assert.equal(await field('#dialog').isVisible(),false)
-  assert.equal(await field('[data-do=shop]').getAttribute('aria-expanded'),'true')
+  assert.equal(await field('[data-do=shop]').getAttribute('aria-expanded'),'false')
+  // 这页已经贴满。再从打开的商店下方拖哪吒，不能卖掉或覆盖上一步撤回。
+  await store()
+  await drop(card(0),633,368)
+  assert.deepEqual(await state(),placed)
+  assert.ok(await field('#market').isVisible())
   await p.keyboard.press('Control+z');await store(false)
   assert.deepEqual(await state(),snap(r))
   await act('archive');await wait(430)
@@ -96,7 +104,7 @@ async function main(){
   await p.keyboard.press('Escape')
   assert.deepEqual(await state(),snap(r))
   assert.deepEqual(g.errors,[])
-  console.log('PASS fan of ten with paging, hand sale by either target, undo, archival turns and read-only inspection')
+  console.log('PASS fan of ten with paging, dock sale, placement through open shop, undo, archival turns and read-only inspection')
  }catch(e){await shot('fan-error');throw e}
  finally{await b.close()}
 }

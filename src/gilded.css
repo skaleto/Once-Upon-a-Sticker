@@ -290,9 +290,9 @@ body.reduced .card .glaze:before{display:none}
 #stage #opponent:after{
  content:'';position:absolute;top:-2px;bottom:6px;left:-36px;right:-36px;z-index:-1;pointer-events:none;
  background:var(--veilnight) center top/100% 140% no-repeat;opacity:.42;
- mask-image:radial-gradient(ellipse 58% 75% at 55% 10%,black 36%,transparent 97%)
+ --ink-mask:radial-gradient(ellipse 58% 75% at 55% 10%,black 36%,transparent 97%);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)
 }
-#stage #story:before,#stage #lights:before{mask-image:linear-gradient(90deg,#000 25%,#000e 65%,transparent 97%)}
+#stage #story:before,#stage #lights:before{--ink-mask:linear-gradient(90deg,#000 25%,#000e 65%,transparent 97%);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)}
 #stage #opponent .enemyline{margin-bottom:16px}
 #stage #story .name .index{font-size:20px;letter-spacing:1.3px}
 #stage #dock .purse:before{inset:-10px -26px}
@@ -402,7 +402,7 @@ body.reduced .card .glaze:before{display:none}
 #stage #toasts .notice:before{border-image-source:var(--silk3)}
 #stage #toasts:has(.notice){padding-top:95px}
 #stage .sheet:not(.albumGuide,.cardinfo,.outcome,.layers,.papers,.help,.past):after{
- opacity:.53;mask-image:radial-gradient(ellipse 40% 48% at 0% 100%,#000,transparent),radial-gradient(ellipse 40% 45% at 100% 0%,#000,transparent)
+ opacity:.53;--ink-mask:radial-gradient(ellipse 40% 48% at 0% 100%,#000,transparent),radial-gradient(ellipse 40% 45% at 100% 0%,#000,transparent);-webkit-mask-image:var(--ink-mask);mask-image:var(--ink-mask)
 }
 #stage .sheet>h2>.orn{opacity:.85;color:#8a6445}
 #stage .cardinfo .full-card{transform:rotate(-4deg) scale(1.295)}

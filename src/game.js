@@ -132,6 +132,7 @@ function home(){
    action('collection',img('pin-library')+'我的收藏 <span class="badge">'+record.books.filter(v=>v>0).length+' / 3</span>','sealbook')
  if(hasSave)$('#library [data-do=continue]').classList.add('continue')
  if(record.books.some(v=>v>0))library.insertAdjacentHTML('beforeend',action('hard',hard?'挑战模式':'普通模式','difficulty'))
+ refreshUpdates()
 }
 let hard=false
 function choose(i){
@@ -307,8 +308,11 @@ function settings(){
   '<div class="opt">'+optTitle('fast','结算速度')+'<div>'+[1,1.5,2.5].map(v=>action('speed:'+v,v+' 倍',prefs.speed===v?'yes':'')).join('')+'</div></div>'+
   (navigator.userAgent.includes('StickerAndroid/')?'':'<div class="opt">'+optTitle('gate','画面')+action('full',window.webkit?.messageHandlers?.readerScreen?'切换全屏':document.fullscreenElement?'退出全屏':'进入全屏')+'</div>')+'</div>'+
   '<div class="foot">'+(run?plaque('restart','重新开始',true):'')+plaque('close','好了')+'</div>'+
-  '<p class="howto">'+action('audioCredit','录音与配乐','smalllink')+'　'+(canStore?'进度会自动保存在本机。':'浏览器限制了存档，本次关闭后不会保留进度。')+'</p>')
+  '<div class="howto">'+action('updates',ico('roll')+'游戏更新 · '+StickerUpdate.snapshot().version,'smalllink')+
+   action('audioCredit','录音与配乐','smalllink')+'<span>'+(canStore?'本机自动存档':'浏览器限制了存档<br>关闭后不会保留进度')+'</span></div>')
 }
+
+/* include:updates */
 
 function paperList(){
  sheet('papers','选择纸张','<p class="lead">每种纸都有不同的效果。换纸会保留所有贴纸。每过一关就能解锁一种新纸，最多六种。</p>'+
@@ -719,6 +723,12 @@ async function perform(act,e){
  case 'hard':hard=!hard;$('[data-do=hard]').textContent=hard?'挑战模式':'普通模式';tell(hard?'挑战模式 · 敌人血量更高，最多 11,800 点':'普通模式');break
  case 'help':help();break
  case 'prefs':settings();break
+ case 'updates':case 'newEdition':showUpdates();break
+ case 'checkUpdate':StickerUpdate.check();break
+ case 'downloadUpdate':StickerUpdate.download();break
+ case 'cancelUpdate':StickerUpdate.cancel();break
+ case 'applyUpdate':StickerUpdate.apply();break
+ case 'toggleUpdates':StickerUpdate.toggle();break
  case 'audioCredit':recordingNotes();break
  case 'soundList':{
   sheet('thankSounds','录音鸣谢','<div class="scrollBox source-notes"></div><div class="foot">'+plaque('audioCredit','返回录音与配乐')+'</div>')
@@ -894,8 +904,10 @@ async function boot(){
  const loader=$('#loader')
  loader.style.opacity='0';loader.style.pointerEvents='none'
  setTimeout(()=>loader.hidden=true,420)
+ const updated=StickerUpdate.booted(()=>!run&&!locked&&!playing&&!held&&!fingerTurn&&canStore,refreshUpdates)
+ if(updated)tell('已更新到 '+StickerUpdate.snapshot().version,2600)
 }
 boot().catch(e=>{
- console.error(e);$('#loader').innerHTML='<b>无法打开游戏</b><small>请关闭后重新打开游戏</small>'
+ console.error(e);StickerUpdate.failed()
 })
 })()
